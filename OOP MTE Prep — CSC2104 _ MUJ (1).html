@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/Parth%20Tripathi/Downloads/OOP_MTE_v2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OOP MTE Prep — CSC2104 | MUJ</title>
+<link href="./OOP MTE Prep — CSC2104 _ MUJ_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #1c2128;
+  --border: #30363d;
+  --accent: #58a6ff;
+  --accent2: #3fb950;
+  --accent3: #f78166;
+  --accent4: #d2a8ff;
+  --accent5: #ffa657;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-dim: #6e7681;
+  --code-bg: #161b22;
+  --tag-java: #1f4a1f;
+  --tag-java-text: #3fb950;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* SIDEBAR */
+#sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 260px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 100;
+  padding: 0 0 24px;
+}
+#sidebar-header {
+  padding: 20px 16px 14px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+#sidebar-header h2 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#sidebar-header p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.nav-section {
+  padding: 12px 0 4px 16px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.nav-link:hover { color: var(--text); background: var(--surface2); }
+.nav-link.active { color: var(--accent); border-left-color: var(--accent); background: rgba(88,166,255,0.07); }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* MAIN */
+#main {
+  margin-left: 260px;
+  min-height: 100vh;
+}
+
+/* HERO */
+#hero {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 56px 64px 48px;
+  position: relative;
+  overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(88,166,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(88,166,255,0.12);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(88,166,255,0.25);
+  margin-bottom: 16px;
+  letter-spacing: 0.04em;
+}
+#hero h1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+#hero h1 span { color: var(--accent); }
+#hero p {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin-bottom: 24px;
+}
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* CONTENT */
+.content-area {
+  padding: 0 64px 80px;
+  max-width: 960px;
+}
+.topic-section {
+  margin-top: 56px;
+  scroll-margin-top: 24px;
+}
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(88,166,255,0.1);
+  border: 1px solid rgba(88,166,255,0.2);
+  padding: 4px 9px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.section-title-wrap h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.section-title-wrap p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.lecture-tag {
+  font-size: 11px;
+  color: var(--accent4);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+
+/* CARDS */
+.theory-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.theory-block h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent4);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theory-block p { color: var(--text-muted); font-size: 14px; margin-bottom: 8px; }
+.theory-block p:last-child { margin-bottom: 0; }
+.theory-block ul { padding-left: 18px; color: var(--text-muted); font-size: 14px; }
+.theory-block ul li { margin-bottom: 5px; }
+.theory-block strong { color: var(--text); }
+
+.code-block {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.code-header {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.code-lang {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tag-java-text);
+  background: var(--tag-java);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.code-title { font-size: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+.code-block pre {
+  padding: 16px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #e6edf3;
+  overflow-x: auto;
+  white-space: pre;
+}
+.kw { color: #ff7b72; }
+.type { color: #ffa657; }
+.str { color: #a5d6ff; }
+.cm { color: #8b949e; font-style: italic; }
+.fn { color: #d2a8ff; }
+.num { color: #79c0ff; }
+.cls { color: #ffa657; }
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+
+/* TABLE */
+.styled-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+.styled-table th {
+  background: var(--surface2);
+  color: var(--accent);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.styled-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.styled-table tr:last-child td { border-bottom: none; }
+.styled-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ALERT */
+.tip-box {
+  background: rgba(63,185,80,0.07);
+  border: 1px solid rgba(63,185,80,0.25);
+  border-left: 3px solid var(--accent2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.tip-box strong { color: var(--accent2); }
+.warn-box {
+  background: rgba(247,129,102,0.07);
+  border: 1px solid rgba(247,129,102,0.25);
+  border-left: 3px solid var(--accent3);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.warn-box strong { color: var(--accent3); }
+
+/* SCENARIO */
+.scenario-box {
+  background: rgba(210,168,255,0.06);
+  border: 1px solid rgba(210,168,255,0.2);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+}
+.scenario-box h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent4);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.scenario-box p { font-size: 14px; color: var(--text-muted); }
+
+/* DIVIDER */
+.topic-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 48px 0 0;
+}
+
+/* MOBILE */
+#menu-toggle {
+  display: none;
+  position: fixed; top: 12px; left: 12px;
+  z-index: 200;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+#overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 99; }
+
+/* PROGRESS BAR */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 999;
+  transition: width 0.1s;
+}
+
+@media (max-width: 900px) {
+  #sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+  #sidebar.open { transform: translateX(0); }
+  #overlay.show { display: block; }
+  #main { margin-left: 0; }
+  #menu-toggle { display: block; }
+  #hero, .content-area { padding-left: 20px; padding-right: 20px; }
+  .two-col { grid-template-columns: 1fr; }
+  #hero { padding-top: 56px; }
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<button id="menu-toggle" onclick="toggleSidebar()">☰</button>
+<div id="overlay" onclick="toggleSidebar()"></div>
+
+<nav id="sidebar">
+  <div id="sidebar-header">
+    <h2>OOP MTE Prep</h2>
+    <p>CSC2104 · MUJ · L1–L35</p>
+  </div>
+
+  <div class="nav-section">Unit 1 — Foundations</div>
+  <a class="nav-link" onclick="goto('s1')"><span class="nav-dot" style="background:#58a6ff"></span>L1–2: Intro to OOP</a>
+  <a class="nav-link" onclick="goto('s2')"><span class="nav-dot" style="background:#58a6ff"></span>L3–4: Data Types &amp; Operators</a>
+  <a class="nav-link" onclick="goto('s3')"><span class="nav-dot" style="background:#58a6ff"></span>L5–6: Control Flow</a>
+  <a class="nav-link" onclick="goto('s4')"><span class="nav-dot" style="background:#ffa657"></span>L8: Type Casting</a>
+  <a class="nav-link" onclick="goto('s5')"><span class="nav-dot" style="background:#ffa657"></span>L8: Wrapper Classes</a>
+  <a class="nav-link" onclick="goto('s6')"><span class="nav-dot" style="background:#ffa657"></span>L9: Strings &amp; Arrays</a>
+
+  <div class="nav-section">Unit 2 — Classes &amp; Objects</div>
+  <a class="nav-link" onclick="goto('s7')"><span class="nav-dot" style="background:#3fb950"></span>L10: Classes &amp; Objects</a>
+  <a class="nav-link" onclick="goto('s15b')"><span class="nav-dot" style="background:#3fb950"></span>L10+: static Keyword</a>
+  <a class="nav-link" onclick="goto('s8')"><span class="nav-dot" style="background:#3fb950"></span>L12: Methods</a>
+  <a class="nav-link" onclick="goto('s9')"><span class="nav-dot" style="background:#3fb950"></span>L13: Constructors</a>
+  <a class="nav-link" onclick="goto('s15c')"><span class="nav-dot" style="background:#3fb950"></span>L13+: this Keyword</a>
+  <a class="nav-link" onclick="goto('s10')"><span class="nav-dot" style="background:#3fb950"></span>L14: Method Overloading</a>
+  <a class="nav-link" onclick="goto('s11')"><span class="nav-dot" style="background:#3fb950"></span>L15: Objects as Parameters</a>
+  <a class="nav-link" onclick="goto('s12')"><span class="nav-dot" style="background:#3fb950"></span>L17: Returning Objects &amp; Recursion</a>
+  <a class="nav-link" onclick="goto('s13')"><span class="nav-dot" style="background:#3fb950"></span>L18: Access Control</a>
+  <a class="nav-link" onclick="goto('s14')"><span class="nav-dot" style="background:#3fb950"></span>L19: final Keyword</a>
+  <a class="nav-link" onclick="goto('s15')"><span class="nav-dot" style="background:#3fb950"></span>L21: Nested Classes</a>
+
+  <div class="nav-section">Unit 3 — Inheritance</div>
+  <a class="nav-link" onclick="goto('s16')"><span class="nav-dot" style="background:#d2a8ff"></span>L22: Inheritance Basics</a>
+  <a class="nav-link" onclick="goto('s17')"><span class="nav-dot" style="background:#d2a8ff"></span>L23–24: Access &amp; super</a>
+  <a class="nav-link" onclick="goto('s18')"><span class="nav-dot" style="background:#d2a8ff"></span>L26: Multilevel Hierarchy</a>
+  <a class="nav-link" onclick="goto('s19')"><span class="nav-dot" style="background:#d2a8ff"></span>L27: Method Overriding</a>
+  <a class="nav-link" onclick="goto('s20')"><span class="nav-dot" style="background:#d2a8ff"></span>L28: Runtime Polymorphism</a>
+  <a class="nav-link" onclick="goto('s21')"><span class="nav-dot" style="background:#d2a8ff"></span>L30: Abstract Classes</a>
+  <a class="nav-link" onclick="goto('s22')"><span class="nav-dot" style="background:#d2a8ff"></span>L31: Inheritance vs Composition</a>
+
+  <div class="nav-section">Unit 4 — Interfaces &amp; Packages</div>
+  <a class="nav-link" onclick="goto('u4-iface')"><span class="nav-dot" style="background:#f78166"></span>Interfaces</a>
+  <a class="nav-link" onclick="goto('u4-pkg')"><span class="nav-dot" style="background:#f78166"></span>Packages</a>
+
+  <div class="nav-section">Unit 5 — Exception Handling</div>
+  <a class="nav-link" onclick="goto('u5-exc')"><span class="nav-dot" style="background:#e3b341"></span>Exception Handling</a>
+
+  <div class="nav-section">Unit 6 — Multithreading</div>
+  <a class="nav-link" onclick="goto('u6-thr')"><span class="nav-dot" style="background:#79c0ff"></span>Threads &amp; Synchronization</a>
+
+  <div class="nav-section">Unit 7 — I/O &amp; Files</div>
+  <a class="nav-link" onclick="goto('u7-io')"><span class="nav-dot" style="background:#56d4dd"></span>L32–35: I/O &amp; File Handling</a>
+</nav>
+
+<div id="main">
+  <div id="hero">
+    <div class="hero-badge">MID-TERM EXAM PREP • L1 TO L35</div>
+    <h1>Object Oriented Programming<br><span>Complete MTE Guide</span></h1>
+    <p>Professor-crafted notes covering every lecture from L1–L35, now including Interfaces, Packages, Exception Handling, Multithreading and Java I/O. Theory + programs + real scenarios. Garbage Collection excluded as per syllabus.</p>
+    <div class="hero-chips">
+      <span class="chip">CSC2104 · MUJ</span>
+      <span class="chip">Java Focused</span>
+      <span class="chip">35 Lectures</span>
+      <span class="chip">Theory + Code</span>
+      <span class="chip">No GC</span>
+    </div>
+  </div>
+
+  <div class="content-area">
+
+    <!-- ===== S1: INTRO OOP ===== -->
+    <div class="topic-section" id="s1">
+      <div class="section-header">
+        <div class="section-num">L1–2</div>
+        <div class="section-title-wrap">
+          <h2>Introduction to OOP</h2>
+          <p class="lecture-tag">History · Evolution · Benefits · OOP vs Procedural</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>🎓 Professor's Note — Why OOP?</h3>
+        <p>Imagine you're building a hospital management system. In <strong>procedural programming</strong> (C, Pascal), you'd write thousands of functions operating on global data — eventually it becomes impossible to manage. <strong>OOP</strong> solves this by organizing code around real-world entities: a <em>Patient</em> object has data (name, age) and behaviour (admit, discharge).</p>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>📖 Procedural vs OOP</h3>
+          <table class="styled-table" style="margin-bottom:0">
+            <tbody><tr><th>Procedural</th><th>OOP</th></tr>
+            <tr><td>Functions + Data (separate)</td><td>Objects (data + methods together)</td></tr>
+            <tr><td>Top-down design</td><td>Bottom-up design</td></tr>
+            <tr><td>Data exposed globally</td><td>Data hidden (encapsulation)</td></tr>
+            <tr><td>Code reuse: difficult</td><td>Code reuse: inheritance</td></tr>
+            <tr><td>Example: C</td><td>Example: Java, C++, C#</td></tr>
+          </tbody></table>
+        </div>
+        <div class="theory-block">
+          <h3>🔑 4 Pillars of OOP</h3>
+          <ul>
+            <li><strong>Encapsulation</strong> — wrapping data + methods; hiding internal state</li>
+            <li><strong>Abstraction</strong> — showing only what's necessary (ATM interface)</li>
+            <li><strong>Inheritance</strong> — child class reuses parent class (IS-A)</li>
+            <li><strong>Polymorphism</strong> — one action, many forms (overloading/overriding)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box"><strong>💡 Exam Tip:</strong> OOP was born with Simula (1960s), popularized by Smalltalk, then C++ (Bjarne Stroustrup) and Java (James Gosling, 1995). Java is platform-independent — "Write Once, Run Anywhere" via the JVM (bytecode).</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S2: DATA TYPES & OPERATORS ===== -->
+    <div class="topic-section" id="s2">
+      <div class="section-header">
+        <div class="section-num">L3–4</div>
+        <div class="section-title-wrap">
+          <h2>Data Types &amp; Operators</h2>
+          <p class="lecture-tag">Primitive Types · Operators · Precedence · Expressions</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>📊 Java Primitive Data Types</h3>
+        <table class="styled-table">
+          <tbody><tr><th>Type</th><th>Size</th><th>Range</th><th>Default</th></tr>
+          <tr><td>byte</td><td>1 byte</td><td>-128 to 127</td><td>0</td></tr>
+          <tr><td>short</td><td>2 bytes</td><td>-32768 to 32767</td><td>0</td></tr>
+          <tr><td>int</td><td>4 bytes</td><td>-2¹ˡ to 2³¹-1</td><td>0</td></tr>
+          <tr><td>long</td><td>8 bytes</td><td>-2⁶³ to 2⁶³-1</td><td>0L</td></tr>
+          <tr><td>float</td><td>4 bytes</td><td>~3.4e38</td><td>0.0f</td></tr>
+          <tr><td>double</td><td>8 bytes</td><td>~1.7e308</td><td>0.0d</td></tr>
+          <tr><td>char</td><td>2 bytes</td><td>0 to 65535 (Unicode)</td><td>'\u0000'</td></tr>
+          <tr><td>boolean</td><td>1 bit</td><td>true / false</td><td>false</td></tr>
+        </tbody></table>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>⚡ Operator Types</h3>
+          <ul>
+            <li><strong>Arithmetic:</strong> + - * / % ++ --</li>
+            <li><strong>Relational:</strong> == != &lt; &gt; &lt;= &gt;=</li>
+            <li><strong>Logical:</strong> &amp;&amp; || !</li>
+            <li><strong>Bitwise:</strong> &amp; | ^ ~ &lt;&lt; &gt;&gt;</li>
+            <li><strong>Assignment:</strong> = += -= *= /=</li>
+            <li><strong>Ternary:</strong> condition ? a : b</li>
+          </ul>
+        </div>
+        <div class="theory-block">
+          <h3>🧩 Pre vs Post Increment</h3>
+          <p><strong>++i (pre)</strong>: increment THEN use the value</p>
+          <p><strong>i++ (post)</strong>: use the value THEN increment</p>
+          <br>
+          <p>Example from slide: <code style="color:var(--accent)">int g=3; System.out.print(++g*8);</code></p>
+          <p>Answer: <strong>32</strong> (g becomes 4, then 4×8=32)</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Operators Demo</span></div>
+        <pre><span class="kw">public class</span> <span class="cls">OperatorsDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">int</span> a = <span class="num">10</span>, b = <span class="num">3</span>;
+        <span class="type">int</span> i = <span class="num">5</span>;
+        System.out.println(<span class="str">"a + b = "</span> + (a + b));   <span class="cm">// 13</span>
+        System.out.println(<span class="str">"a % b = "</span> + (a % b));   <span class="cm">// 1</span>
+        System.out.println(<span class="str">"i++   = "</span> + i++);       <span class="cm">// 5 (post: use then increment)</span>
+        System.out.println(<span class="str">"i now = "</span> + i);         <span class="cm">// 6</span>
+        System.out.println(<span class="str">"++i   = "</span> + ++i);       <span class="cm">// 7 (pre: increment then use)</span>
+        System.out.println((<span class="num">10</span> &gt; <span class="num">5</span>) ? <span class="str">"yes"</span> : <span class="str">"no"</span>); <span class="cm">// ternary → yes</span>
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S3: CONTROL FLOW ===== -->
+    <div class="topic-section" id="s3">
+      <div class="section-header">
+        <div class="section-num">L5–6</div>
+        <div class="section-title-wrap">
+          <h2>Control Flow</h2>
+          <p class="lecture-tag">if-else · switch · for · while · do-while · break · continue</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>🔀 Decision Statements</h3>
+          <ul>
+            <li><strong>if</strong> — single condition</li>
+            <li><strong>if-else</strong> — two paths</li>
+            <li><strong>if-else-if ladder</strong> — multiple independent conditions checked in order</li>
+            <li><strong>nested if</strong> — if inside if</li>
+            <li><strong>switch</strong> — multi-way branch based on value (int, char, String)</li>
+          </ul>
+        </div>
+        <div class="theory-block">
+          <h3>🔁 Loops</h3>
+          <ul>
+            <li><strong>for</strong> — when count is known</li>
+            <li><strong>while</strong> — condition checked before; may not execute at all</li>
+            <li><strong>do-while</strong> — condition checked after; executes <em>at least once</em></li>
+            <li><strong>break</strong> — exits loop immediately</li>
+            <li><strong>continue</strong> — skips current iteration, goes to next</li>
+          </ul>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Switch + Loops Demo</span></div>
+        <pre><span class="kw">public class</span> <span class="cls">ControlFlow</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="cm">// switch-case</span>
+        <span class="type">int</span> day = <span class="num">3</span>;
+        <span class="kw">switch</span> (day) {
+            <span class="kw">case</span> <span class="num">1</span>: System.out.println(<span class="str">"Monday"</span>); <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="num">3</span>: System.out.println(<span class="str">"Wednesday"</span>); <span class="kw">break</span>; <span class="cm">// ← executes this</span>
+            <span class="kw">default</span>: System.out.println(<span class="str">"Other day"</span>);
+        }
+
+        <span class="cm">// for loop with continue</span>
+        <span class="kw">for</span> (<span class="type">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">5</span>; i++) {
+            <span class="kw">if</span> (i == <span class="num">3</span>) <span class="kw">continue</span>; <span class="cm">// skip 3</span>
+            System.out.print(i + <span class="str">" "</span>); <span class="cm">// prints: 1 2 4 5</span>
+        }
+
+        <span class="cm">// do-while — always runs at least once</span>
+        <span class="type">int</span> x = <span class="num">10</span>;
+        <span class="kw">do</span> {
+            System.out.println(<span class="str">"Runs once even if false! x="</span> + x);
+            x++;
+        } <span class="kw">while</span> (x &lt; <span class="num">5</span>); <span class="cm">// false immediately, but body ran once</span>
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S4: TYPE CASTING ===== -->
+    <div class="topic-section" id="s4">
+      <div class="section-header">
+        <div class="section-num">L8</div>
+        <div class="section-title-wrap">
+          <h2>Type Casting (Type Conversion)</h2>
+          <p class="lecture-tag">Widening · Narrowing · Implicit · Explicit</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>📈 Widening (Implicit / Automatic)</h3>
+          <p>Smaller type → larger type. Done automatically by Java. <strong>No data loss.</strong></p>
+          <p>Order: <code style="color:var(--accent)">byte → short → int → long → float → double</code></p>
+        </div>
+        <div class="theory-block">
+          <h3>📉 Narrowing (Explicit)</h3>
+          <p>Larger type → smaller type. Must be <strong>manually cast</strong>. May cause data loss.</p>
+          <p>Syntax: <code style="color:var(--accent)">(targetType) value</code></p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Type Casting Demo</span></div>
+        <pre><span class="kw">public class</span> <span class="cls">TypeCasting</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="cm">// Widening — automatic</span>
+        <span class="type">int</span> i = <span class="num">100</span>;
+        <span class="type">double</span> d = i;   <span class="cm">// int → double, no cast needed</span>
+        System.out.println(<span class="str">"Widening: "</span> + d);  <span class="cm">// 100.0</span>
+
+        <span class="cm">// Narrowing — explicit cast required</span>
+        <span class="type">double</span> pi = <span class="num">3.14159</span>;
+        <span class="type">int</span> approx = (<span class="type">int</span>) pi;  <span class="cm">// decimal part LOST</span>
+        System.out.println(<span class="str">"Narrowing: "</span> + approx); <span class="cm">// 3</span>
+
+        <span class="cm">// char to int (Unicode value)</span>
+        <span class="type">char</span> c = <span class="str">'A'</span>;
+        <span class="type">int</span> ascii = c;
+        System.out.println(<span class="str">"char 'A' as int: "</span> + ascii); <span class="cm">// 65</span>
+    }
+}</pre>
+      </div>
+      <div class="warn-box"><strong>⚠️ Remember:</strong> Narrowing can silently lose data. <code>double → int</code> truncates (doesn't round). Cast explicitly or you get a compile error.</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S5: WRAPPER CLASSES ===== -->
+    <div class="topic-section" id="s5">
+      <div class="section-header">
+        <div class="section-num">L8</div>
+        <div class="section-title-wrap">
+          <h2>Wrapper Classes</h2>
+          <p class="lecture-tag">Autoboxing · Unboxing · Utility Methods</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>📦 What &amp; Why</h3>
+        <p>Java collections (ArrayList, HashMap) can only store <strong>objects</strong>, not primitives. Wrapper classes bridge this gap — each primitive has a corresponding class in <code style="color:var(--accent)">java.lang</code>.</p>
+        <table class="styled-table" style="margin-top:12px">
+          <tbody><tr><th>Primitive</th><th>Wrapper Class</th><th>Key Method</th></tr>
+          <tr><td>int</td><td>Integer</td><td>Integer.parseInt("42")</td></tr>
+          <tr><td>double</td><td>Double</td><td>Double.parseDouble("3.14")</td></tr>
+          <tr><td>char</td><td>Character</td><td>Character.isDigit('5')</td></tr>
+          <tr><td>boolean</td><td>Boolean</td><td>Boolean.parseBoolean("true")</td></tr>
+          <tr><td>byte</td><td>Byte</td><td>Byte.parseByte("127")</td></tr>
+        </tbody></table>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Autoboxing &amp; Unboxing</span></div>
+        <pre><span class="kw">import</span> java.util.ArrayList;
+<span class="kw">public class</span> <span class="cls">WrapperDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="cm">// AUTOBOXING: primitive → object (automatic)</span>
+        <span class="type">int</span> num = <span class="num">357</span>;
+        <span class="type">Integer</span> obj = num;   <span class="cm">// Java auto-wraps</span>
+
+        <span class="cm">// UNBOXING: object → primitive (automatic)</span>
+        <span class="type">Integer</span> intObj = <span class="num">99</span>;
+        <span class="type">int</span> val = intObj;    <span class="cm">// Java auto-unwraps</span>
+
+        <span class="cm">// Collections require objects — autoboxing handles it</span>
+        ArrayList&lt;<span class="type">Integer</span>&gt; list = <span class="kw">new</span> ArrayList&lt;&gt;();
+        list.add(<span class="num">25</span>);       <span class="cm">// int 25 → autoboxed to Integer</span>
+        <span class="type">int</span> x = list.get(<span class="num">0</span>); <span class="cm">// Integer → unboxed to int</span>
+        System.out.println(x); <span class="cm">// 25</span>
+
+        <span class="cm">// Utility: String → int</span>
+        <span class="type">int</span> parsed = <span class="type">Integer</span>.parseInt(<span class="str">"42"</span>);
+        System.out.println(<span class="str">"Parsed: "</span> + parsed); <span class="cm">// 42</span>
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S6: STRINGS & ARRAYS ===== -->
+    <div class="topic-section" id="s6">
+      <div class="section-header">
+        <div class="section-num">L9</div>
+        <div class="section-title-wrap">
+          <h2>Strings &amp; Arrays</h2>
+          <p class="lecture-tag">String Pool · Immutability · StringBuilder · 1D/2D Arrays</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>🔤 Strings</h3>
+          <ul>
+            <li>String objects are <strong>immutable</strong> in Java</li>
+            <li>Created via literal → stored in <strong>String Constant Pool</strong></li>
+            <li>Created via <code>new</code> → stored in heap (not pool)</li>
+            <li><strong>StringBuilder</strong>: mutable, faster (single thread)</li>
+            <li><strong>StringBuffer</strong>: mutable, thread-safe (synchronized)</li>
+          </ul>
+        </div>
+        <div class="theory-block">
+          <h3>📋 Arrays</h3>
+          <ul>
+            <li>Fixed-size collection of same type</li>
+            <li>Zero-indexed: <code>arr[0]</code> to <code>arr[n-1]</code></li>
+            <li>Default values: <code>int[]</code> → 0, <code>boolean[]</code> → false, <code>Object[]</code> → null</li>
+            <li><code>arr.length</code> gives size (not a method!)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Strings &amp; Arrays</span></div>
+        <pre><span class="kw">public class</span> <span class="cls">StringArrayDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="cm">// String immutability — original unchanged!</span>
+        <span class="type">String</span> s = <span class="str">"Sachin"</span>;
+        s.concat(<span class="str">" Tendulkar"</span>);      <span class="cm">// new object created, s unchanged</span>
+        System.out.println(s);          <span class="cm">// Sachin</span>
+
+        <span class="cm">// Mutable: StringBuilder</span>
+        <span class="type">StringBuilder</span> sb = <span class="kw">new</span> <span class="type">StringBuilder</span>(<span class="str">"Hello"</span>);
+        sb.append(<span class="str">" World"</span>);
+        System.out.println(sb);         <span class="cm">// Hello World (modified)</span>
+
+        <span class="cm">// String pool demo</span>
+        <span class="type">String</span> s1 = <span class="str">"Java"</span>;
+        <span class="type">String</span> s2 = <span class="str">"Java"</span>;            <span class="cm">// same pool object</span>
+        System.out.println(s1 == s2);   <span class="cm">// true (same reference)</span>
+
+        <span class="cm">// Arrays: 1D</span>
+        <span class="type">int</span>[] marks = {<span class="num">90</span>, <span class="num">85</span>, <span class="num">78</span>, <span class="num">92</span>};
+        <span class="kw">for</span> (<span class="type">int</span> m : marks) System.out.print(m + <span class="str">" "</span>);
+
+        <span class="cm">// Arrays: 2D (matrix)</span>
+        <span class="type">int</span>[][] matrix = {{<span class="num">1</span>,<span class="num">2</span>},{<span class="num">3</span>,<span class="num">4</span>},{<span class="num">5</span>,<span class="num">6</span>}};
+        System.out.println(<span class="str">"\n"</span> + matrix[<span class="num">1</span>][<span class="num">0</span>]);  <span class="cm">// 3</span>
+    }
+}</pre>
+      </div>
+      <div class="tip-box"><strong>💡 Key:</strong> <code>==</code> on Strings compares references. Use <code>.equals()</code> to compare content! And <code>str.length()</code> is a method for Strings, but <code>arr.length</code> is a field for arrays (no parentheses).</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S7: CLASSES & OBJECTS ===== -->
+    <div class="topic-section" id="s7">
+      <div class="section-header">
+        <div class="section-num">L10</div>
+        <div class="section-title-wrap">
+          <h2>Classes &amp; Objects</h2>
+          <p class="lecture-tag">Class Blueprint · Object Instantiation · new keyword · Dot Operator</p>
+        </div>
+      </div>
+      <div class="scenario-box">
+        <h4>🎬 Real World Scenario</h4>
+        <p>A <strong>Car</strong> class is a <em>blueprint</em>. Every actual car on the road (Swift, i20, Nexon) is an <em>object</em> — an instance created from that blueprint. The blueprint defines what a car has (engine, color) and what it does (drive, brake). Objects have their own state but share the same blueprint.</p>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>📌 Class Components</h3>
+          <ul>
+            <li><strong>Fields / Instance Variables</strong> — data the object holds</li>
+            <li><strong>Methods</strong> — behavior of the object</li>
+            <li><strong>Constructors</strong> — initializers called on creation</li>
+            <li><strong>Blocks</strong> — initialization blocks</li>
+            <li><strong>Nested Classes</strong> — class inside class</li>
+          </ul>
+        </div>
+        <div class="theory-block">
+          <h3>🔵 Object Characteristics</h3>
+          <ul>
+            <li><strong>State</strong> — value of instance variables</li>
+            <li><strong>Behaviour</strong> — methods (deposit, withdraw)</li>
+            <li><strong>Identity</strong> — unique ID given by JVM internally</li>
+          </ul>
+          <p style="margin-top:8px">Created with: <code style="color:var(--accent)">ClassName obj = new ClassName();</code></p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Class &amp; Object — Student Example</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Student</span> {
+    <span class="cm">// Instance variables (state)</span>
+    <span class="type">int</span> rollNo;
+    <span class="type">String</span> name;
+    <span class="type">float</span> cgpa;
+
+    <span class="cm">// Method (behaviour)</span>
+    <span class="kw">void</span> <span class="fn">display</span>() {
+        System.out.println(rollNo + <span class="str">" "</span> + name + <span class="str">" "</span> + cgpa);
+    }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        Student s1 = <span class="kw">new</span> Student();  <span class="cm">// object creation</span>
+        s1.rollNo = <span class="num">101</span>;             <span class="cm">// dot operator to access fields</span>
+        s1.name   = <span class="str">"Rahul"</span>;
+        s1.cgpa   = <span class="num">8.7f</span>;
+        s1.display();                 <span class="cm">// 101 Rahul 8.7</span>
+
+        Student s2 = <span class="kw">new</span> Student();  <span class="cm">// s2 is a separate object</span>
+        s2.rollNo = <span class="num">102</span>;
+        s2.name   = <span class="str">"Priya"</span>;
+        s2.cgpa   = <span class="num">9.1f</span>;
+        s2.display();
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S15b: STATIC KEYWORD (part of L10 — Class Fundamentals) ===== -->
+    <div class="topic-section" id="s15b">
+      <div class="section-header">
+        <div class="section-num">L10+</div>
+        <div class="section-title-wrap">
+          <h2>static Keyword</h2>
+          <p class="lecture-tag">Part of L10: Class Fundamentals · Static Variable · Static Method · Static Block</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>📌 What static Means</h3>
+          <ul>
+            <li>Belongs to the <strong>class</strong>, not to any object</li>
+            <li>Memory allocated <strong>once</strong> at class loading time</li>
+            <li>Accessed as: <code style="color:var(--accent)">ClassName.member</code></li>
+            <li>Static method cannot access instance (non-static) members directly</li>
+          </ul>
+        </div>
+        <div class="theory-block">
+          <h3>⚡ Static Block</h3>
+          <p>Runs once when the class is loaded — before any object is created. Used to initialize static variables that need complex logic.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">static Variable, Method, Block</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Student</span> {
+    <span class="type">int</span> id;
+    <span class="type">String</span> name;
+    <span class="kw">static</span> <span class="type">String</span> college = <span class="str">"MUJ"</span>;   <span class="cm">// shared across ALL Student objects</span>
+    <span class="kw">static int</span> count = <span class="num">0</span>;             <span class="cm">// counts total students created</span>
+
+    <span class="cm">// Static block — runs once on class load</span>
+    <span class="kw">static</span> {
+        System.out.println(<span class="str">"Student class loaded. College: "</span> + college);
+    }
+
+    <span class="fn">Student</span>(<span class="type">int</span> i, <span class="type">String</span> n) {
+        id = i; name = n;
+        count++;  <span class="cm">// increment shared counter</span>
+    }
+
+    <span class="kw">static void</span> <span class="fn">showCount</span>() {  <span class="cm">// static method</span>
+        System.out.println(<span class="str">"Total students: "</span> + count);
+        <span class="cm">// System.out.println(id); // ERROR — can't access instance var!</span>
+    }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">new</span> Student(<span class="num">1</span>, <span class="str">"Aarav"</span>);
+        <span class="kw">new</span> Student(<span class="num">2</span>, <span class="str">"Bina"</span>);
+        <span class="kw">new</span> Student(<span class="num">3</span>, <span class="str">"Chirag"</span>);
+        Student.showCount();  <span class="cm">// Total students: 3</span>
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+    <!-- ===== S8: METHODS ===== -->
+    <div class="topic-section" id="s8">
+      <div class="section-header">
+        <div class="section-num">L12</div>
+        <div class="section-title-wrap">
+          <h2>Methods</h2>
+          <p class="lecture-tag">Declaration · Return Types · void · Parameters · Call Stack</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>📝 Method Anatomy</h3>
+        <p>Syntax: <code style="color:var(--accent)">accessModifier returnType methodName(paramType param1, ...) { body }</code></p>
+        <p>A method with <strong>void</strong> return type returns nothing. Otherwise use <code>return value;</code></p>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Methods with different return types</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Calculator</span> {
+    <span class="cm">// void method — returns nothing</span>
+    <span class="kw">void</span> <span class="fn">greet</span>(<span class="type">String</span> name) {
+        System.out.println(<span class="str">"Hello, "</span> + name + <span class="str">"!"</span>);
+    }
+
+    <span class="cm">// int method — returns a value</span>
+    <span class="type">int</span> <span class="fn">add</span>(<span class="type">int</span> a, <span class="type">int</span> b) {
+        <span class="kw">return</span> a + b;
+    }
+
+    <span class="cm">// double method</span>
+    <span class="type">double</span> <span class="fn">average</span>(<span class="type">int</span>[] arr) {
+        <span class="type">int</span> sum = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="type">int</span> x : arr) sum += x;
+        <span class="kw">return</span> (<span class="type">double</span>) sum / arr.length;
+    }
+}
+
+<span class="kw">public class</span> <span class="cls">TestMethods</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        Calculator c = <span class="kw">new</span> Calculator();
+        c.greet(<span class="str">"Arjun"</span>);               <span class="cm">// Hello, Arjun!</span>
+        System.out.println(c.add(<span class="num">10</span>, <span class="num">20</span>));  <span class="cm">// 30</span>
+        <span class="type">int</span>[] marks = {<span class="num">80</span>, <span class="num">90</span>, <span class="num">70</span>};
+        System.out.println(c.average(marks)); <span class="cm">// 80.0</span>
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S9: CONSTRUCTORS ===== -->
+    <div class="topic-section" id="s9">
+      <div class="section-header">
+        <div class="section-num">L13</div>
+        <div class="section-title-wrap">
+          <h2>Constructors</h2>
+          <p class="lecture-tag">Default · Parameterized · Copy · Constructor Chaining · Singleton</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>🏗️ Rules of Constructors</h3>
+        <ul>
+          <li>Same name as the class</li>
+          <li><strong>No return type</strong> (not even void)</li>
+          <li>Called automatically when object is created via <code>new</code></li>
+          <li>Cannot be <code>static</code>, <code>abstract</code>, or <code>final</code></li>
+          <li>Constructors are NOT inherited</li>
+          <li>If you don't write any, compiler provides a <strong>default constructor</strong></li>
+        </ul>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>🔢 Types</h3>
+          <ul>
+            <li><strong>Default</strong> — no arguments; compiler-provided if none written</li>
+            <li><strong>Parameterized</strong> — accepts arguments to initialize state</li>
+            <li><strong>Copy</strong> — takes same class object, copies values (deep copy)</li>
+          </ul>
+        </div>
+        <div class="theory-block">
+          <h3>⛓️ Constructor Chaining</h3>
+          <p>Calling one constructor from another in the <strong>same class</strong> using <code style="color:var(--accent)">this()</code>.</p>
+          <p>Must be the <strong>first statement</strong> in the constructor body.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">All Constructor Types</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Book</span> {
+    <span class="type">String</span> title;
+    <span class="type">double</span> price;
+
+    <span class="cm">// 1. Default Constructor</span>
+    <span class="fn">Book</span>() {
+        title = <span class="str">"Unknown"</span>;
+        price = <span class="num">0.0</span>;
+        System.out.println(<span class="str">"Default constructor called"</span>);
+    }
+
+    <span class="cm">// 2. Parameterized Constructor</span>
+    <span class="fn">Book</span>(<span class="type">String</span> t, <span class="type">double</span> p) {
+        title = t;
+        price = p;
+    }
+
+    <span class="cm">// 3. Copy Constructor</span>
+    <span class="fn">Book</span>(<span class="cls">Book</span> other) {
+        <span class="kw">this</span>.title = other.title;
+        <span class="kw">this</span>.price = other.price;
+    }
+
+    <span class="cm">// 4. Constructor Chaining with this()</span>
+    <span class="fn">Book</span>(<span class="type">String</span> t) {
+        <span class="kw">this</span>(t, <span class="num">99.0</span>);  <span class="cm">// calls parameterized constructor</span>
+    }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        Book b1 = <span class="kw">new</span> Book();                    <span class="cm">// default</span>
+        Book b2 = <span class="kw">new</span> Book(<span class="str">"Java Complete"</span>, <span class="num">550</span>); <span class="cm">// parameterized</span>
+        Book b3 = <span class="kw">new</span> Book(b2);                  <span class="cm">// copy</span>
+        Book b4 = <span class="kw">new</span> Book(<span class="str">"OOP Basics"</span>);        <span class="cm">// chained → price=99.0</span>
+        System.out.println(b3.title);              <span class="cm">// Java Complete</span>
+        System.out.println(b4.price);              <span class="cm">// 99.0</span>
+    }
+}</pre>
+      </div>
+      <div class="scenario-box">
+        <h4>🔒 Singleton Class — Private Constructor</h4>
+        <p>A <strong>Singleton</strong> allows at most ONE object of a class. The constructor is private so no outside code can call <code>new</code>. A public static method returns the single instance. Classic use case: Database Connection Pool, Logger.</p>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Singleton Pattern</span></div>
+        <pre><span class="kw">class</span> <span class="cls">DBConnection</span> {
+    <span class="kw">private static</span> DBConnection instance;  <span class="cm">// single instance</span>
+
+    <span class="kw">private</span> <span class="fn">DBConnection</span>() {               <span class="cm">// private constructor</span>
+        System.out.println(<span class="str">"DB connected!"</span>);
+    }
+
+    <span class="kw">public static</span> <span class="cls">DBConnection</span> <span class="fn">getInstance</span>() {
+        <span class="kw">if</span> (instance == <span class="kw">null</span>) instance = <span class="kw">new</span> DBConnection();
+        <span class="kw">return</span> instance;
+    }
+}
+<span class="cm">// DBConnection d = new DBConnection(); // ERROR — private!</span>
+<span class="cm">// DBConnection d = DBConnection.getInstance(); // OK</span></pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S15c: THIS KEYWORD (part of L13 — Constructors) ===== -->
+    <div class="topic-section" id="s15c">
+      <div class="section-header">
+        <div class="section-num">L13+</div>
+        <div class="section-title-wrap">
+          <h2>this Keyword</h2>
+          <p class="lecture-tag">Part of L13: Constructors · Current Object Reference · 6 Uses</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>🔵 6 Uses of this</h3>
+        <ul>
+          <li><strong>this.field</strong> — refers to current class instance variable (disambiguates from local)</li>
+          <li><strong>this.method()</strong> — invokes current class method (implicit, rarely needed)</li>
+          <li><strong>this()</strong> — invokes current class constructor (chaining)</li>
+          <li><strong>this</strong> as argument — passes current object to a method</li>
+          <li><strong>this</strong> in constructor arg — passes current object</li>
+          <li><strong>return this</strong> — returns current class instance from a method</li>
+        </ul>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">this keyword — most important uses</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Student</span> {
+    <span class="type">int</span> rollno;
+    <span class="type">String</span> name;
+    <span class="type">float</span> fee;
+
+    <span class="cm">// USE 1: this.field to resolve name collision</span>
+    <span class="fn">Student</span>(<span class="type">int</span> rollno, <span class="type">String</span> name, <span class="type">float</span> fee) {
+        <span class="kw">this</span>.rollno = rollno;   <span class="cm">// this.rollno = instance var; rollno = param</span>
+        <span class="kw">this</span>.name   = name;
+        <span class="kw">this</span>.fee    = fee;
+    }
+
+    <span class="cm">// USE 3: this() for constructor chaining</span>
+    <span class="fn">Student</span>(<span class="type">int</span> rollno, <span class="type">String</span> name) {
+        <span class="kw">this</span>(rollno, name, <span class="num">5000f</span>); <span class="cm">// calls the 3-param constructor</span>
+    }
+
+    <span class="cm">// USE 6: return this (method chaining pattern)</span>
+    Student <span class="fn">setName</span>(<span class="type">String</span> n) { <span class="kw">this</span>.name = n; <span class="kw">return this</span>; }
+    Student <span class="fn">setFee</span>(<span class="type">float</span> f)   { <span class="kw">this</span>.fee  = f; <span class="kw">return this</span>; }
+
+    <span class="kw">void</span> <span class="fn">display</span>() {
+        System.out.println(rollno + <span class="str">" "</span> + name + <span class="str">" "</span> + fee);
+    }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        Student s = <span class="kw">new</span> Student(<span class="num">101</span>, <span class="str">"Ankit"</span>, <span class="num">5000f</span>);
+        s.display(); <span class="cm">// 101 Ankit 5000.0</span>
+
+        <span class="cm">// Method chaining using return this</span>
+        <span class="kw">new</span> Student(<span class="num">102</span>, <span class="str">"X"</span>).setName(<span class="str">"Sumit"</span>).setFee(<span class="num">6000f</span>).display();
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+    <!-- ===== S10: METHOD OVERLOADING ===== -->
+    <div class="topic-section" id="s10">
+      <div class="section-header">
+        <div class="section-num">L14</div>
+        <div class="section-title-wrap">
+          <h2>Method Overloading</h2>
+          <p class="lecture-tag">Compile-Time Polymorphism · Static Binding · Early Binding</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>📖 Definition</h3>
+        <p>Multiple methods with the <strong>same name</strong> but <strong>different parameter lists</strong> (number, type, or order) in the same class. Resolved at <strong>compile time</strong> — also called <em>Static Binding / Early Binding / Compile-Time Polymorphism</em>.</p>
+        <p style="margin-top:8px"><strong>Return type alone does NOT differentiate overloaded methods.</strong></p>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>✅ Valid Overloading — Different number of params</h3>
+          <p><code style="color:var(--accent)">add(int a, int b)</code></p>
+          <p><code style="color:var(--accent)">add(int a, int b, int c)</code></p>
+        </div>
+        <div class="theory-block">
+          <h3>✅ Valid Overloading — Different types</h3>
+          <p><code style="color:var(--accent)">add(int a, int b)</code></p>
+          <p><code style="color:var(--accent)">add(double a, double b)</code></p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Method Overloading — Adder</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Adder</span> {
+    <span class="cm">// Different number of params</span>
+    <span class="kw">static int</span> <span class="fn">add</span>(<span class="type">int</span> a, <span class="type">int</span> b)          { <span class="kw">return</span> a + b; }
+    <span class="kw">static int</span> <span class="fn">add</span>(<span class="type">int</span> a, <span class="type">int</span> b, <span class="type">int</span> c) { <span class="kw">return</span> a + b + c; }
+
+    <span class="cm">// Different data types</span>
+    <span class="kw">static double</span> <span class="fn">add</span>(<span class="type">double</span> a, <span class="type">double</span> b) { <span class="kw">return</span> a + b; }
+
+    <span class="cm">// Overloading with String</span>
+    <span class="kw">static</span> <span class="type">String</span> <span class="fn">add</span>(<span class="type">String</span> a, <span class="type">String</span> b) { <span class="kw">return</span> a + b; }
+}
+
+<span class="kw">public class</span> <span class="cls">TestOverloading</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        System.out.println(Adder.add(<span class="num">11</span>, <span class="num">11</span>));          <span class="cm">// 22</span>
+        System.out.println(Adder.add(<span class="num">11</span>, <span class="num">11</span>, <span class="num">11</span>));      <span class="cm">// 33</span>
+        System.out.println(Adder.add(<span class="num">12.3</span>, <span class="num">12.6</span>));     <span class="cm">// 24.9</span>
+        System.out.println(Adder.add(<span class="str">"Hello"</span>, <span class="str">" World"</span>)); <span class="cm">// Hello World</span>
+    }
+}</pre>
+      </div>
+      <div class="tip-box"><strong>💡 Can we overload main()?</strong> YES! Java allows multiple <code>main</code> methods with different signatures. But the JVM always calls <code>public static void main(String[] args)</code> as the entry point.</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S11: OBJECTS AS PARAMS ===== -->
+    <div class="topic-section" id="s11">
+      <div class="section-header">
+        <div class="section-num">L15</div>
+        <div class="section-title-wrap">
+          <h2>Objects as Parameters &amp; Argument Passing</h2>
+          <p class="lecture-tag">Call by Value · Call by Reference · Object Passing</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>📦 Call by Value (Primitives)</h3>
+          <p>Java passes a <strong>copy</strong> of the primitive value. Changes inside the method do NOT affect the original variable.</p>
+        </div>
+        <div class="theory-block">
+          <h3>🔗 Call by Reference (Objects)</h3>
+          <p>A <strong>copy of the reference</strong> (address) is passed. Changes to object's fields <em>DO</em> affect the original object. But reassigning the reference inside the method does not.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Passing Primitives vs Objects</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Box</span> {
+    <span class="type">int</span> value;
+    <span class="fn">Box</span>(<span class="type">int</span> v) { value = v; }
+}
+
+<span class="kw">public class</span> <span class="cls">ArgPassing</span> {
+    <span class="cm">// Primitive: copy passed — original unchanged</span>
+    <span class="kw">static void</span> <span class="fn">changeInt</span>(<span class="type">int</span> x) { x = <span class="num">999</span>; }
+
+    <span class="cm">// Object: reference copy passed — fields CAN change</span>
+    <span class="kw">static void</span> <span class="fn">changeBox</span>(<span class="cls">Box</span> b) { b.value = <span class="num">999</span>; }
+
+    <span class="cm">// Comparing two objects via method</span>
+    <span class="kw">static boolean</span> <span class="fn">isEqual</span>(<span class="cls">Box</span> b1, <span class="cls">Box</span> b2) {
+        <span class="kw">return</span> b1.value == b2.value;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">int</span> n = <span class="num">10</span>;
+        changeInt(n);
+        System.out.println(n);            <span class="cm">// 10 — unchanged!</span>
+
+        Box box = <span class="kw">new</span> Box(<span class="num">10</span>);
+        changeBox(box);
+        System.out.println(box.value);    <span class="cm">// 999 — changed!</span>
+
+        Box b1 = <span class="kw">new</span> Box(<span class="num">5</span>), b2 = <span class="kw">new</span> Box(<span class="num">5</span>);
+        System.out.println(isEqual(b1, b2)); <span class="cm">// true</span>
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S12: RETURNING OBJECTS & RECURSION ===== -->
+    <div class="topic-section" id="s12">
+      <div class="section-header">
+        <div class="section-num">L17</div>
+        <div class="section-title-wrap">
+          <h2>Returning Objects &amp; Recursion</h2>
+          <p class="lecture-tag">Methods returning Objects · Recursive Calls · Base Case</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Returning Object + Recursion (Factorial)</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Rectangle</span> {
+    <span class="type">int</span> width, height;
+    <span class="fn">Rectangle</span>(<span class="type">int</span> w, <span class="type">int</span> h) { width = w; height = h; }
+
+    <span class="cm">// Method returning an object (scaled version)</span>
+    <span class="cls">Rectangle</span> <span class="fn">scale</span>(<span class="type">int</span> factor) {
+        <span class="kw">return new</span> Rectangle(width * factor, height * factor);
+    }
+    <span class="kw">void</span> <span class="fn">print</span>() { System.out.println(width + <span class="str">" x "</span> + height); }
+}
+
+<span class="kw">public class</span> <span class="cls">RecursionDemo</span> {
+    <span class="cm">// Recursion: factorial of n</span>
+    <span class="kw">static int</span> <span class="fn">factorial</span>(<span class="type">int</span> n) {
+        <span class="kw">if</span> (n == <span class="num">0</span> || n == <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;  <span class="cm">// BASE CASE — must have this!</span>
+        <span class="kw">return</span> n * factorial(n - <span class="num">1</span>);         <span class="cm">// recursive call</span>
+    }
+
+    <span class="kw">static int</span> <span class="fn">fibonacci</span>(<span class="type">int</span> n) {
+        <span class="kw">if</span> (n &lt;= <span class="num">1</span>) <span class="kw">return</span> n;
+        <span class="kw">return</span> fibonacci(n - <span class="num">1</span>) + fibonacci(n - <span class="num">2</span>);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        Rectangle r = <span class="kw">new</span> Rectangle(<span class="num">4</span>, <span class="num">3</span>);
+        Rectangle big = r.scale(<span class="num">3</span>);
+        big.print();                           <span class="cm">// 12 x 9</span>
+
+        System.out.println(factorial(<span class="num">5</span>));    <span class="cm">// 120</span>
+        System.out.println(fibonacci(<span class="num">7</span>));    <span class="cm">// 13</span>
+    }
+}</pre>
+      </div>
+      <div class="warn-box"><strong>⚠️ Every recursive method MUST have a base case</strong> — without it, you get a StackOverflowError. The base case is what stops the infinite chain of calls.</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S13: ACCESS CONTROL ===== -->
+    <div class="topic-section" id="s13">
+      <div class="section-header">
+        <div class="section-num">L18</div>
+        <div class="section-title-wrap">
+          <h2>Access Control (Modifiers)</h2>
+          <p class="lecture-tag">public · private · protected · default · Encapsulation</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>🛡️ Access Modifier Table</h3>
+        <table class="styled-table">
+          <tbody><tr><th>Modifier</th><th>Same Class</th><th>Same Package</th><th>Subclass (other pkg)</th><th>Other Package</th></tr>
+          <tr><td><strong style="color:var(--accent2)">public</strong></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td><strong style="color:var(--accent4)">protected</strong></td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+          <tr><td><strong style="color:var(--accent5)">default</strong> (no keyword)</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+          <tr><td><strong style="color:var(--accent3)">private</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+        </tbody></table>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Encapsulation with Getters/Setters</span></div>
+        <pre><span class="kw">class</span> <span class="cls">BankAccount</span> {
+    <span class="kw">private double</span> balance;   <span class="cm">// private — direct access blocked</span>
+
+    <span class="kw">public void</span> <span class="fn">deposit</span>(<span class="type">double</span> amount) {
+        <span class="kw">if</span> (amount &gt; <span class="num">0</span>) balance += amount;
+    }
+
+    <span class="kw">public double</span> <span class="fn">getBalance</span>() {   <span class="cm">// getter — controlled read</span>
+        <span class="kw">return</span> balance;
+    }
+    <span class="cm">// No setter for balance — only deposit/withdraw allowed</span>
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        BankAccount acc = <span class="kw">new</span> BankAccount();
+        <span class="cm">// acc.balance = 5000; // COMPILE ERROR — private!</span>
+        acc.deposit(<span class="num">5000</span>);
+        System.out.println(acc.getBalance()); <span class="cm">// 5000.0</span>
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S14: FINAL KEYWORD ===== -->
+    <div class="topic-section" id="s14">
+      <div class="section-header">
+        <div class="section-num">L19</div>
+        <div class="section-title-wrap">
+          <h2>final Keyword</h2>
+          <p class="lecture-tag">final variable · final method · final class · Immutability</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>🔒 Three Uses of final</h3>
+          <ul>
+            <li><strong>final variable</strong> — assigned only once (constant). If blank final: initialized in constructor.</li>
+            <li><strong>final method</strong> — cannot be overridden by subclass</li>
+            <li><strong>final class</strong> — cannot be subclassed (e.g., <code>String</code>, <code>Integer</code>)</li>
+          </ul>
+        </div>
+        <div class="theory-block">
+          <h3>❓ Exam Question</h3>
+          <p><em>"What is the use of final keyword?"</em></p>
+          <p>Answer: <strong>All of the above (D)</strong> — when a class is final, no subclass can be created; when a method is final, it can't be overridden; when a variable is final, it can be assigned value only once.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">final keyword usage</span></div>
+        <pre><span class="kw">final class</span> <span class="cls">Constants</span> {           <span class="cm">// cannot be extended</span>
+    <span class="kw">static final double</span> PI = <span class="num">3.14159</span>; <span class="cm">// constant — cannot change</span>
+
+    <span class="kw">final void</span> <span class="fn">display</span>() {            <span class="cm">// cannot be overridden</span>
+        System.out.println(<span class="str">"PI = "</span> + PI);
+    }
+}
+
+<span class="kw">class</span> <span class="cls">Vehicle</span> {
+    <span class="kw">final int</span> maxSpeed;               <span class="cm">// blank final — set in constructor</span>
+    <span class="fn">Vehicle</span>(<span class="type">int</span> speed) { maxSpeed = speed; }
+}
+
+<span class="cm">// class SubConstants extends Constants {} // ERROR: final class!</span></pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S15: NESTED CLASSES ===== -->
+    <div class="topic-section" id="s15">
+      <div class="section-header">
+        <div class="section-num">L21</div>
+        <div class="section-title-wrap">
+          <h2>Nested &amp; Inner Classes</h2>
+          <p class="lecture-tag">Member Inner · Static Nested · Method-Local · Anonymous</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>🗂️ Types of Nested Classes</h3>
+        <table class="styled-table">
+          <tbody><tr><th>Type</th><th>Declared Where</th><th>Static?</th><th>Access to Outer</th></tr>
+          <tr><td>Member Inner Class</td><td>Inside class, outside methods</td><td>No</td><td>All (incl. private)</td></tr>
+          <tr><td>Static Nested Class</td><td>Inside class, declared static</td><td>Yes</td><td>Only static members</td></tr>
+          <tr><td>Method-Local Inner</td><td>Inside a method</td><td>No</td><td>Final/effectively final locals</td></tr>
+          <tr><td>Anonymous Inner</td><td>Inline, no name</td><td>No</td><td>All members</td></tr>
+        </tbody></table>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Member Inner Class vs Static Nested Class</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Outer</span> {
+    <span class="kw">private int</span> outerVar = <span class="num">100</span>;
+    <span class="kw">static int</span> staticVar = <span class="num">200</span>;
+
+    <span class="cm">// Member Inner Class — needs Outer instance</span>
+    <span class="kw">class</span> <span class="cls">Inner</span> {
+        <span class="kw">void</span> <span class="fn">show</span>() {
+            System.out.println(<span class="str">"Outer var: "</span> + outerVar); <span class="cm">// can access private!</span>
+        }
+    }
+
+    <span class="cm">// Static Nested Class — no Outer instance needed</span>
+    <span class="kw">static class</span> <span class="cls">StaticNested</span> {
+        <span class="kw">void</span> <span class="fn">show</span>() {
+            System.out.println(<span class="str">"Static var: "</span> + staticVar); <span class="cm">// only static</span>
+        }
+    }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="cm">// Inner class: need outer object first</span>
+        Outer.Inner inner = <span class="kw">new</span> Outer().<span class="kw">new</span> Inner();
+        inner.show();
+
+        <span class="cm">// Static nested: no outer object needed</span>
+        Outer.StaticNested sn = <span class="kw">new</span> Outer.StaticNested();
+        sn.show();
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+
+
+
+
+    <!-- ===== S16: INHERITANCE ===== -->
+    <div class="topic-section" id="s16">
+      <div class="section-header">
+        <div class="section-num">L22</div>
+        <div class="section-title-wrap">
+          <h2>Inheritance Basics</h2>
+          <p class="lecture-tag">IS-A · extends · Reusability · Types of Inheritance</p>
+        </div>
+      </div>
+      <div class="scenario-box">
+        <h4>🎬 Real World Scenario</h4>
+        <p>A <strong>Vehicle</strong> class has speed, fuel, and move(). A <strong>Car</strong> IS-A Vehicle — it inherits all those. A <strong>ElectricCar</strong> IS-A Car — it inherits from Car. This chain is multilevel inheritance. We reuse code without rewriting it.</p>
+      </div>
+      <div class="theory-block">
+        <h3>📐 Types of Inheritance in Java</h3>
+        <table class="styled-table">
+          <tbody><tr><th>Type</th><th>Description</th><th>Supported?</th></tr>
+          <tr><td>Single</td><td>A → B (one parent, one child)</td><td>✅ Yes</td></tr>
+          <tr><td>Multilevel</td><td>A → B → C (chain)</td><td>✅ Yes</td></tr>
+          <tr><td>Hierarchical</td><td>A → B and A → C (one parent, many children)</td><td>✅ Yes</td></tr>
+          <tr><td>Multiple</td><td>A + B → C (two parents — through classes)</td><td>❌ Not via classes (use interface)</td></tr>
+          <tr><td>Hybrid</td><td>Mix of above</td><td>⚠️ Via interface only</td></tr>
+        </tbody></table>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Single Inheritance Example</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Animal</span> {
+    <span class="type">String</span> name;
+    <span class="kw">void</span> <span class="fn">eat</span>() { System.out.println(name + <span class="str">" eats food"</span>); }
+    <span class="kw">void</span> <span class="fn">breathe</span>() { System.out.println(name + <span class="str">" breathes"</span>); }
+}
+
+<span class="kw">class</span> <span class="cls">Dog</span> <span class="kw">extends</span> Animal {   <span class="cm">// Dog IS-A Animal</span>
+    <span class="kw">void</span> <span class="fn">bark</span>() { System.out.println(name + <span class="str">" barks: Woof!"</span>); }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        Dog d = <span class="kw">new</span> Dog();
+        d.name = <span class="str">"Bruno"</span>;
+        d.eat();     <span class="cm">// inherited from Animal: Bruno eats food</span>
+        d.breathe(); <span class="cm">// inherited: Bruno breathes</span>
+        d.bark();    <span class="cm">// Dog's own: Bruno barks: Woof!</span>
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S17: ACCESS IN INHERITANCE + SUPER ===== -->
+    <div class="topic-section" id="s17">
+      <div class="section-header">
+        <div class="section-num">L23–24</div>
+        <div class="section-title-wrap">
+          <h2>Access Modifiers in Inheritance &amp; super Keyword</h2>
+          <p class="lecture-tag">Visibility in subclass · super.field · super() constructor</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>🔑 Access in Inheritance</h3>
+        <ul>
+          <li><strong>public</strong> members — inherited and accessible everywhere</li>
+          <li><strong>protected</strong> members — inherited; accessible in subclass even across packages</li>
+          <li><strong>default</strong> members — only inherited within same package</li>
+          <li><strong>private</strong> members — NOT inherited (but exist in object; accessible via public methods)</li>
+        </ul>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">super keyword — 3 uses</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Parent</span> {
+    <span class="type">String</span> color = <span class="str">"White"</span>;
+    <span class="fn">Parent</span>() { System.out.println(<span class="str">"Parent constructor"</span>); }
+    <span class="fn">Parent</span>(<span class="type">String</span> msg) { System.out.println(<span class="str">"Parent: "</span> + msg); }
+    <span class="kw">void</span> <span class="fn">show</span>() { System.out.println(<span class="str">"Parent show"</span>); }
+}
+
+<span class="kw">class</span> <span class="cls">Child</span> <span class="kw">extends</span> Parent {
+    <span class="type">String</span> color = <span class="str">"Blue"</span>;   <span class="cm">// hides parent's color</span>
+
+    <span class="fn">Child</span>() {
+        <span class="kw">super</span>(<span class="str">"Hello from Child"</span>); <span class="cm">// USE 1: call parent constructor (MUST be first line)</span>
+    }
+
+    <span class="kw">void</span> <span class="fn">display</span>() {
+        System.out.println(<span class="kw">super</span>.color); <span class="cm">// USE 2: parent field = White</span>
+        System.out.println(<span class="kw">this</span>.color);  <span class="cm">// this field = Blue</span>
+        <span class="kw">super</span>.show();                     <span class="cm">// USE 3: parent method</span>
+    }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        Child c = <span class="kw">new</span> Child();  <span class="cm">// Parent: Hello from Child</span>
+        c.display();            <span class="cm">// White → Blue → Parent show</span>
+    }
+}</pre>
+      </div>
+      <div class="tip-box"><strong>💡 Key Rules for super():</strong> Must be the very first statement in the child constructor. If you don't write <code>super()</code>, Java implicitly calls the no-arg parent constructor. If parent has no no-arg constructor, you MUST explicitly call <code>super(args)</code>.</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S18: MULTILEVEL ===== -->
+    <div class="topic-section" id="s18">
+      <div class="section-header">
+        <div class="section-num">L26</div>
+        <div class="section-title-wrap">
+          <h2>Multilevel Hierarchy</h2>
+          <p class="lecture-tag">Chained Inheritance · Constructor Order · Method Resolution</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Multilevel Inheritance</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Vehicle</span> {
+    <span class="fn">Vehicle</span>() { System.out.println(<span class="str">"Vehicle created"</span>); }
+    <span class="kw">void</span> <span class="fn">move</span>() { System.out.println(<span class="str">"Vehicle moves"</span>); }
+}
+
+<span class="kw">class</span> <span class="cls">Car</span> <span class="kw">extends</span> Vehicle {     <span class="cm">// Car IS-A Vehicle</span>
+    <span class="fn">Car</span>() { System.out.println(<span class="str">"Car created"</span>); }
+    <span class="kw">void</span> <span class="fn">drive</span>() { System.out.println(<span class="str">"Car drives"</span>); }
+}
+
+<span class="kw">class</span> <span class="cls">ElectricCar</span> <span class="kw">extends</span> Car { <span class="cm">// ElectricCar IS-A Car IS-A Vehicle</span>
+    <span class="fn">ElectricCar</span>() { System.out.println(<span class="str">"ElectricCar created"</span>); }
+    <span class="kw">void</span> <span class="fn">charge</span>() { System.out.println(<span class="str">"Charging..."</span>); }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        ElectricCar ec = <span class="kw">new</span> ElectricCar();
+        <span class="cm">// Constructor order: Vehicle → Car → ElectricCar</span>
+        ec.move();    <span class="cm">// inherited from Vehicle</span>
+        ec.drive();   <span class="cm">// inherited from Car</span>
+        ec.charge();  <span class="cm">// own method</span>
+    }
+}
+<span class="cm">// Output:
+// Vehicle created
+// Car created
+// ElectricCar created
+// Vehicle moves
+// Car drives
+// Charging...</span></pre>
+      </div>
+      <div class="tip-box"><strong>💡 Constructor Chain:</strong> In multilevel inheritance, constructors fire from the <em>topmost parent down to child</em>. This is because each child constructor implicitly (or explicitly) calls <code>super()</code> first.</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S19: METHOD OVERRIDING ===== -->
+    <div class="topic-section" id="s19">
+      <div class="section-header">
+        <div class="section-num">L27</div>
+        <div class="section-title-wrap">
+          <h2>Method Overriding</h2>
+          <p class="lecture-tag">Same Signature · IS-A Required · @Override · Runtime</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>📜 Rules for Overriding</h3>
+          <ul>
+            <li><strong>Same method name</strong> as parent</li>
+            <li><strong>Same parameter list</strong> as parent</li>
+            <li>Must have <strong>IS-A relationship</strong> (inheritance)</li>
+            <li>Access modifier can be same or <em>more permissive</em> (not restrictive)</li>
+            <li><strong>Cannot override</strong>: static, final, or private methods</li>
+          </ul>
+        </div>
+        <div class="theory-block">
+          <h3>❓ Overloading vs Overriding</h3>
+          <table class="styled-table" style="margin:0;font-size:12px">
+            <tbody><tr><th>Overloading</th><th>Overriding</th></tr>
+            <tr><td>Same class</td><td>Parent-child</td></tr>
+            <tr><td>Compile time</td><td>Runtime</td></tr>
+            <tr><td>Different params</td><td>Same params</td></tr>
+            <tr><td>Static binding</td><td>Dynamic binding</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Method Overriding with super</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Shape</span> {
+    <span class="kw">void</span> <span class="fn">area</span>() {
+        System.out.println(<span class="str">"Shape: area not defined"</span>);
+    }
+}
+
+<span class="kw">class</span> <span class="cls">Circle</span> <span class="kw">extends</span> Shape {
+    <span class="type">double</span> radius;
+    Circle(<span class="type">double</span> r) { radius = r; }
+
+    <span class="kw">@Override</span>  <span class="cm">// annotation — compiler checks you're actually overriding</span>
+    <span class="kw">void</span> <span class="fn">area</span>() {
+        <span class="kw">super</span>.area();  <span class="cm">// optionally call parent's version</span>
+        System.out.println(<span class="str">"Circle area: "</span> + (<span class="num">3.14</span> * radius * radius));
+    }
+}
+
+<span class="kw">class</span> <span class="cls">Rectangle</span> <span class="kw">extends</span> Shape {
+    <span class="type">double</span> l, b;
+    Rectangle(<span class="type">double</span> l, <span class="type">double</span> b) { <span class="kw">this</span>.l=l; <span class="kw">this</span>.b=b; }
+
+    <span class="kw">@Override</span>
+    <span class="kw">void</span> <span class="fn">area</span>() { System.out.println(<span class="str">"Rect area: "</span> + (l * b)); }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">new</span> Circle(<span class="num">5</span>).area();      <span class="cm">// Circle area: 78.5</span>
+        <span class="kw">new</span> Rectangle(<span class="num">4</span>, <span class="num">6</span>).area(); <span class="cm">// Rect area: 24.0</span>
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S20: RUNTIME POLYMORPHISM ===== -->
+    <div class="topic-section" id="s20">
+      <div class="section-header">
+        <div class="section-num">L28</div>
+        <div class="section-title-wrap">
+          <h2>Runtime Polymorphism</h2>
+          <p class="lecture-tag">Dynamic Method Dispatch · Upcasting · Late Binding · JVM</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>🧠 The Core Idea</h3>
+        <p>A <strong>parent class reference</strong> holds a <strong>child class object</strong>. When an overridden method is called on this reference, Java decides at <strong>runtime</strong> which version to call based on the <em>actual object type</em>, not the reference type.</p>
+        <p style="margin-top:8px">This is also called <strong>Dynamic Method Dispatch</strong> or <strong>Late Binding</strong>.</p>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Dynamic Method Dispatch — the classic example</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Animal</span> {
+    <span class="kw">void</span> <span class="fn">sound</span>() { System.out.println(<span class="str">"Some animal sound"</span>); }
+}
+<span class="kw">class</span> <span class="cls">Dog</span> <span class="kw">extends</span> Animal {
+    <span class="kw">@Override</span>
+    <span class="kw">void</span> <span class="fn">sound</span>() { System.out.println(<span class="str">"Dog: Woof!"</span>); }
+}
+<span class="kw">class</span> <span class="cls">Cat</span> <span class="kw">extends</span> Animal {
+    <span class="kw">@Override</span>
+    <span class="kw">void</span> <span class="fn">sound</span>() { System.out.println(<span class="str">"Cat: Meow!"</span>); }
+}
+
+<span class="kw">public class</span> <span class="cls">RuntimePoly</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        Animal a;   <span class="cm">// parent reference</span>
+
+        a = <span class="kw">new</span> Dog();   <span class="cm">// UPCASTING: Dog → Animal</span>
+        a.sound();       <span class="cm">// Dog: Woof! (runtime decision)</span>
+
+        a = <span class="kw">new</span> Cat();   <span class="cm">// same reference, different object</span>
+        a.sound();       <span class="cm">// Cat: Meow! (runtime decision)</span>
+
+        a = <span class="kw">new</span> Animal();
+        a.sound();       <span class="cm">// Some animal sound</span>
+
+        <span class="cm">// Polymorphic array — process different types uniformly</span>
+        Animal[] zoo = { <span class="kw">new</span> Dog(), <span class="kw">new</span> Cat(), <span class="kw">new</span> Dog() };
+        <span class="kw">for</span> (Animal an : zoo) an.sound();
+    }
+}</pre>
+      </div>
+      <div class="warn-box"><strong>⚠️ Can we override static methods?</strong> NO. Static methods belong to the class (not object), so they use <strong>method hiding</strong>, not overriding. The version called is determined by the <em>reference type</em>, not the object type. So <code>base b = new derive(); b.show()</code> calls base's static show — not derive's!</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S21: ABSTRACT CLASS ===== -->
+    <div class="topic-section" id="s21">
+      <div class="section-header">
+        <div class="section-num">L30</div>
+        <div class="section-title-wrap">
+          <h2>Abstract Classes</h2>
+          <p class="lecture-tag">abstract keyword · Cannot Instantiate · Template Pattern · 0–100% Abstraction</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>📋 Key Points</h3>
+        <ul>
+          <li>Declared with <code style="color:var(--accent)">abstract</code> keyword</li>
+          <li><strong>Cannot be instantiated</strong> (no <code>new AbstractClass()</code>)</li>
+          <li>Can have both <strong>abstract methods</strong> (no body) and <strong>concrete methods</strong> (with body)</li>
+          <li>Can have constructors, static methods, and final methods</li>
+          <li>Subclass <strong>must</strong> implement all abstract methods (or be abstract itself)</li>
+          <li>Achieves <strong>0 to 100% abstraction</strong></li>
+        </ul>
+      </div>
+      <div class="scenario-box">
+        <h4>🎬 Scenario — Payment Gateway</h4>
+        <p>A <code>Payment</code> abstract class defines <code>pay()</code> as abstract — every payment method MUST implement it. But <code>printReceipt()</code> is concrete (same for all). <code>CreditCard</code>, <code>UPI</code>, and <code>NetBanking</code> all extend Payment and implement their own <code>pay()</code>.</p>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Abstract Class — Shape Example</span></div>
+        <pre><span class="kw">abstract class</span> <span class="cls">Shape</span> {
+    <span class="type">String</span> color;
+
+    <span class="cm">// Abstract method — no body, MUST be implemented by subclass</span>
+    <span class="kw">abstract double</span> <span class="fn">area</span>();
+
+    <span class="cm">// Concrete method — same for all shapes</span>
+    <span class="kw">void</span> <span class="fn">displayColor</span>() {
+        System.out.println(<span class="str">"Color: "</span> + color);
+    }
+
+    <span class="cm">// Constructor (abstract class CAN have constructors)</span>
+    <span class="fn">Shape</span>(<span class="type">String</span> c) { color = c; }
+}
+
+<span class="kw">class</span> <span class="cls">Circle</span> <span class="kw">extends</span> Shape {
+    <span class="type">double</span> radius;
+    <span class="fn">Circle</span>(<span class="type">double</span> r, <span class="type">String</span> c) { <span class="kw">super</span>(c); radius = r; }
+
+    <span class="kw">@Override</span>
+    <span class="kw">double</span> <span class="fn">area</span>() { <span class="kw">return</span> <span class="num">3.14</span> * radius * radius; }
+}
+
+<span class="kw">class</span> <span class="cls">Triangle</span> <span class="kw">extends</span> Shape {
+    <span class="type">double</span> base, height;
+    <span class="fn">Triangle</span>(<span class="type">double</span> b, <span class="type">double</span> h, <span class="type">String</span> c) { <span class="kw">super</span>(c); base=b; height=h; }
+
+    <span class="kw">@Override</span>
+    <span class="kw">double</span> <span class="fn">area</span>() { <span class="kw">return</span> <span class="num">0.5</span> * base * height; }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="cm">// Shape s = new Shape("Red"); // ERROR: cannot instantiate abstract class</span>
+
+        Shape s1 = <span class="kw">new</span> Circle(<span class="num">5</span>, <span class="str">"Red"</span>);      <span class="cm">// upcasting</span>
+        Shape s2 = <span class="kw">new</span> Triangle(<span class="num">6</span>, <span class="num">4</span>, <span class="str">"Blue"</span>);
+
+        System.out.println(s1.area());   <span class="cm">// 78.5</span>
+        s1.displayColor();               <span class="cm">// Color: Red</span>
+        System.out.println(s2.area());   <span class="cm">// 12.0</span>
+    }
+}</pre>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== S22: INHERITANCE VS COMPOSITION ===== -->
+    <div class="topic-section" id="s22">
+      <div class="section-header">
+        <div class="section-num">L31</div>
+        <div class="section-title-wrap">
+          <h2>Inheritance vs Composition</h2>
+          <p class="lecture-tag">IS-A vs HAS-A · Design Decision · Code Reuse</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>🔗 Inheritance — IS-A</h3>
+          <p>Use when child is a <strong>specialized type</strong> of parent.</p>
+          <ul>
+            <li>Dog <strong>IS-A</strong> Animal ✅</li>
+            <li>Car <strong>IS-A</strong> Vehicle ✅</li>
+            <li>Square <strong>IS-A</strong> Shape ✅</li>
+          </ul>
+          <p style="margin-top:8px">Tight coupling — child depends on parent internals.</p>
+        </div>
+        <div class="theory-block">
+          <h3>🧩 Composition — HAS-A</h3>
+          <p>Use when one class <strong>contains</strong> another as a field.</p>
+          <ul>
+            <li>Car <strong>HAS-A</strong> Engine ✅</li>
+            <li>Student <strong>HAS-A</strong> Address ✅</li>
+            <li>University <strong>HAS-A</strong> Department ✅</li>
+          </ul>
+          <p style="margin-top:8px">Loose coupling — easier to change components.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Composition — HAS-A Relationship</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Engine</span> {
+    <span class="type">int</span> horsepower;
+    <span class="fn">Engine</span>(<span class="type">int</span> hp) { horsepower = hp; }
+    <span class="kw">void</span> <span class="fn">start</span>() { System.out.println(<span class="str">"Engine starting... HP: "</span> + horsepower); }
+}
+
+<span class="kw">class</span> <span class="cls">Car</span> {        <span class="cm">// Car HAS-A Engine (not extends Engine)</span>
+    <span class="type">String</span> model;
+    Engine engine;   <span class="cm">// composition: Engine object inside Car</span>
+
+    <span class="fn">Car</span>(<span class="type">String</span> model, <span class="type">int</span> hp) {
+        <span class="kw">this</span>.model  = model;
+        <span class="kw">this</span>.engine = <span class="kw">new</span> Engine(hp);  <span class="cm">// Car creates its Engine</span>
+    }
+
+    <span class="kw">void</span> <span class="fn">drive</span>() {
+        engine.start();   <span class="cm">// delegate to Engine</span>
+        System.out.println(model + <span class="str">" is driving"</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="cls">Main</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        Car c = <span class="kw">new</span> Car(<span class="str">"Swift"</span>, <span class="num">90</span>);
+        c.drive();
+        <span class="cm">// Engine starting... HP: 90</span>
+        <span class="cm">// Swift is driving</span>
+    }
+}</pre>
+      </div>
+      <div class="theory-block">
+        <h3>🧭 When to Choose What?</h3>
+        <table class="styled-table" style="margin:0">
+          <tbody><tr><th>Situation</th><th>Use</th></tr>
+          <tr><td>Child truly IS a specialized version of parent</td><td>Inheritance</td></tr>
+          <tr><td>Child just USES services of another class</td><td>Composition</td></tr>
+          <tr><td>Need to change implementation easily at runtime</td><td>Composition (more flexible)</td></tr>
+          <tr><td>Need polymorphism (method overriding)</td><td>Inheritance</td></tr>
+        </tbody></table>
+      </div>
+      <div class="tip-box"><strong>💡 Design principle:</strong> "Favor composition over inheritance" — but inheritance is not wrong. Use IS-A for polymorphism and HAS-A for code reuse of unrelated functionality. Getting this distinction right is a mark of a good OOP designer.</div>
+    </div>
+
+
+    <hr class="topic-divider">
+
+    <!-- ===== U4: INTERFACES ===== -->
+    <div class="topic-section" id="u4-iface">
+      <div class="section-header">
+        <div class="section-num">Interface</div>
+        <div class="section-title-wrap">
+          <h2>Interfaces</h2>
+          <p class="lecture-tag">interface · implements · Multiple Inheritance · default &amp; static (Java 8) · Marker</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>📜 Rules of Interface</h3>
+          <ul>
+            <li>Declared with <code style="color:var(--accent)">interface</code>; implemented with <code>implements</code></li>
+            <li>Methods are <strong>public abstract</strong> by default (compiler adds it)</li>
+            <li>Variables are <strong>public static final</strong> by default</li>
+            <li>An implementing class <strong>must implement all</strong> methods</li>
+            <li>Class → class: <code>extends</code> · interface → interface: <code>extends</code> · class → interface: <code>implements</code> (never the reverse)</li>
+            <li>A class extends only <strong>1 class</strong> but implements <strong>any number</strong> of interfaces</li>
+          </ul>
+        </div>
+        <div class="theory-block">
+          <h3>⚖️ Abstract Class vs Interface</h3>
+          <table class="styled-table" style="margin:0;font-size:12px">
+            <tbody><tr><th>Abstract class</th><th>Interface</th></tr>
+            <tr><td>Abstract + concrete methods</td><td>Abstract only (+ default/static since Java 8)</td></tr>
+            <tr><td>No multiple inheritance</td><td>Multiple inheritance supported</td></tr>
+            <tr><td>Any kind of variable</td><td>Only static final</td></tr>
+            <tr><td>private / protected members allowed</td><td>Members public by default</td></tr>
+            <tr><td>Uses <code>extends</code></td><td>Uses <code>implements</code></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="scenario-box">
+        <h4>🎬 Scenario — Why Interfaces Exist</h4>
+        <p>Java forbids a class from extending two classes, because two parents with the same method would make the call ambiguous. That blocks a class from taking several roles. An interface carries no implementation, so there is nothing to clash, and a class may implement many. The result is multiple inheritance of type plus loose coupling: callers depend on the interface, not the concrete class.</p>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Multiple Inheritance + default + static</span></div>
+        <pre><span class="kw">interface</span> <span class="cls">Inter1</span> { <span class="kw">void</span> <span class="fn">print</span>(); }
+<span class="kw">interface</span> <span class="cls">Inter2</span> { <span class="kw">void</span> <span class="fn">show</span>(); }
+
+<span class="kw">interface</span> <span class="cls">Shape</span> {
+    <span class="kw">void</span> <span class="fn">draw</span>();
+    <span class="kw">default void</span> <span class="fn">msg</span>() { System.out.println(<span class="str">"default method"</span>); }  <span class="cm">// Java 8</span>
+    <span class="kw">static int</span> <span class="fn">cube</span>(<span class="type">int</span> x) { <span class="kw">return</span> x*x*x; }                          <span class="cm">// Java 8: call as Shape.cube(3)</span>
+}
+
+<span class="kw">class</span> <span class="cls">Impl</span> <span class="kw">implements</span> Inter1, Inter2, Shape {
+    <span class="kw">public void</span> <span class="fn">print</span>() { System.out.println(<span class="str">"Hello"</span>); }
+    <span class="kw">public void</span> <span class="fn">show</span>()  { System.out.println(<span class="str">"Welcome"</span>); }
+    <span class="kw">public void</span> <span class="fn">draw</span>()  { System.out.println(<span class="str">"drawing"</span>); }  <span class="cm">// must be public</span>
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        Impl o = <span class="kw">new</span> Impl();
+        o.print(); o.show(); o.draw();      <span class="cm">// Hello, Welcome, drawing</span>
+        o.msg();                            <span class="cm">// default method</span>
+        System.out.println(Shape.cube(<span class="num">3</span>));  <span class="cm">// 27</span>
+    }
+}</pre>
+      </div>
+      <div class="warn-box"><strong>⚠️ Overriding &amp; access:</strong> an overriding method cannot be <em>more restrictive</em>. Interface methods are public, so the implementation must be <code>public</code>. Likewise <code>protected void msg()</code> in a parent overridden with default access is a compile error.</div>
+      <div class="tip-box"><strong>💡 Also know:</strong> <strong>Default methods</strong> let a new method be added to an existing interface without breaking old implementing classes. A <strong>marker (tagged) interface</strong> has no members (<code>Serializable</code>, <code>Cloneable</code>, <code>Remote</code>) and just signals information to the JVM. Overloading = compile-time (static/early binding); overriding = runtime (dynamic/late binding).</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== U4: PACKAGES ===== -->
+    <div class="topic-section" id="u4-pkg">
+      <div class="section-header">
+        <div class="section-num">Packages</div>
+        <div class="section-title-wrap">
+          <h2>Packages</h2>
+          <p class="lecture-tag">package · import · javac -d · Access Table</p>
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>📦 What &amp; Why</h3>
+        <p>A package is a collection of related classes, interfaces and sub-packages. It <strong>organizes code, prevents name conflicts, controls access, aids reuse and maintenance</strong>. Built-in: <code>java.lang</code> (String, Math, System, Thread), <code>java.util</code> (Scanner, ArrayList), <code>java.io</code> (File, BufferedReader), <code>java.net</code>.</p>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">User-defined Package</span></div>
+        <pre><span class="cm">// File: Student.java</span>
+<span class="kw">package</span> mypack;                    <span class="cm">// must be the FIRST statement</span>
+<span class="kw">public class</span> <span class="cls">Student</span> {
+    <span class="kw">public void</span> <span class="fn">display</span>() { System.out.println(<span class="str">"Welcome to Java Packages!"</span>); }
+}
+
+<span class="cm">// File: Test.java</span>
+<span class="kw">import</span> mypack.Student;
+<span class="kw">public class</span> <span class="cls">Test</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] a) { <span class="kw">new</span> Student().display(); }
+}
+
+<span class="cm">// javac -d . Student.java   (-d . puts the .class in the mypack/ folder)
+// javac Test.java
+// java Test</span></pre>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>📥 import Forms</h3>
+          <table class="styled-table" style="margin:0;font-size:12px">
+            <tbody><tr><th>Syntax</th><th>Meaning</th></tr>
+            <tr><td>import java.util.Scanner;</td><td>One class</td></tr>
+            <tr><td>import java.util.*;</td><td>All types in java.util (<strong>not</strong> sub-packages)</td></tr>
+            <tr><td>java.util.Scanner sc = …</td><td>Fully qualified name</td></tr>
+          </tbody></table>
+        </div>
+        <div class="theory-block">
+          <h3>🔐 Access Modifier Table</h3>
+          <table class="styled-table" style="margin:0;font-size:12px">
+            <tbody><tr><th></th><th>Class</th><th>Pkg</th><th>Subclass (other pkg)</th><th>Other</th></tr>
+            <tr><td>private</td><td>✔</td><td>✘</td><td>✘</td><td>✘</td></tr>
+            <tr><td>default</td><td>✔</td><td>✔</td><td>✘</td><td>✘</td></tr>
+            <tr><td>protected</td><td>✔</td><td>✔</td><td>✔</td><td>✘</td></tr>
+            <tr><td>public</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="tip-box"><strong>💡 Key rule:</strong> the <em>class</em> must be accessible before its methods are. A <code>protected</code> or even <code>public</code> method inside a <strong>default-access class</strong> is NOT reachable outside the package.</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== U5: EXCEPTION HANDLING ===== -->
+    <div class="topic-section" id="u5-exc">
+      <div class="section-header">
+        <div class="section-num">Exceptions</div>
+        <div class="section-title-wrap">
+          <h2>Exception Handling</h2>
+          <p class="lecture-tag">Hierarchy · Checked vs Unchecked · try / catch / finally · throw / throws · Predict-the-Output</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>🌳 Hierarchy &amp; Types</h3>
+          <p>An exception is an <strong>object thrown at runtime</strong> that disrupts normal flow. <code>Throwable</code> (java.lang) → <code>Error</code> and <code>Exception</code> (its two direct children).</p>
+          <ul>
+            <li><strong>Checked:</strong> subclasses of Throwable except RuntimeException/Error (IOException, SQLException) — checked at <em>compile time</em></li>
+            <li><strong>Unchecked:</strong> subclasses of RuntimeException (ArithmeticException, NullPointerException, ArrayIndexOutOfBoundsException) — not forced at compile time</li>
+            <li><strong>Error:</strong> irrecoverable (OutOfMemoryError, VirtualMachineError, AssertionError)</li>
+          </ul>
+        </div>
+        <div class="theory-block">
+          <h3>🔑 Keywords</h3>
+          <table class="styled-table" style="margin:0;font-size:12px">
+            <tbody><tr><th>Keyword</th><th>Role</th></tr>
+            <tr><td>try</td><td>Code that may throw; needs catch or finally</td></tr>
+            <tr><td>catch</td><td>Handles it; only after try</td></tr>
+            <tr><td>finally</td><td>Runs whether or not an exception occurs</td></tr>
+            <tr><td>throw</td><td>Explicitly throws an exception object</td></tr>
+            <tr><td>throws</td><td>Declares in the method signature; throws nothing itself</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="scenario-box">
+        <h4>🎬 Scenario — Division by Zero</h4>
+        <p><code>50/0</code> throws ArithmeticException. With no handler, the exception travels up the call stack to the JVM, so the program terminates and every later statement is skipped. With try-catch, the handler absorbs it, so execution continues after the catch block. This is why risky code goes inside try, and why the catch type should match the exception that is actually thrown.</p>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Multi-catch, finally, throw</span></div>
+        <pre><span class="kw">public class</span> <span class="cls">ExDemo</span> {
+    <span class="kw">static void</span> <span class="fn">validate</span>(<span class="type">int</span> age) {
+        <span class="kw">if</span> (age &lt; <span class="num">18</span>) <span class="kw">throw new</span> ArithmeticException(<span class="str">"Person is not eligible to vote"</span>);
+        System.out.println(<span class="str">"eligible"</span>);
+    }
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="kw">try</span> {
+            <span class="type">int</span>[] a = <span class="kw">new</span> <span class="type">int</span>[<span class="num">5</span>];
+            a[<span class="num">5</span>] = <span class="num">30</span> / <span class="num">0</span>;                 <span class="cm">// 30/0 is evaluated first → ArithmeticException</span>
+        } <span class="kw">catch</span> (ArithmeticException e) {
+            System.out.println(<span class="str">"Arithmetic Exception occurs"</span>);   <span class="cm">// ← only ONE catch runs</span>
+        } <span class="kw">catch</span> (ArrayIndexOutOfBoundsException e) {
+            System.out.println(<span class="str">"AIOOBE occurs"</span>);
+        } <span class="kw">catch</span> (Exception e) {                                 <span class="cm">// most general LAST</span>
+            System.out.println(<span class="str">"Parent Exception occurs"</span>);
+        } <span class="kw">finally</span> {
+            System.out.println(<span class="str">"finally always runs"</span>);
+        }
+        validate(<span class="num">13</span>);   <span class="cm">// uncaught → program stops here, "rest of the code" never prints</span>
+    }
+}</pre>
+      </div>
+      <div class="warn-box"><strong>⚠️ Ordering &amp; finally rules:</strong> catch blocks go <em>most specific → most general</em>; a general catch before a specific one is a compile error. Only one catch executes. <code>finally</code> runs even after <code>return</code>, but <strong>not</strong> after <code>System.exit(0)</code>. An overriding method may throw unchecked exceptions freely, but not broader checked ones than the parent.</div>
+      <div class="theory-block">
+        <h3>🧪 Predict the Output — Traps from the Slides</h3>
+        <table class="styled-table" style="margin:0;font-size:12.5px">
+          <tbody><tr><th>Code</th><th>Result</th><th>Because</th></tr>
+          <tr><td><code>try{return 10;} catch…{return 20;} finally{return 30;}</code></td><td><strong>30</strong></td><td>finally's return overrides</td></tr>
+          <tr><td><code>i=1; try{i=i/0; return ++i;} catch{return ++i;} finally{return ++i;}</code></td><td><strong>3</strong></td><td>catch makes i=2, finally makes it 3 and returns that</td></tr>
+          <tr><td><code>s="ONE"; try{s+="TWO"; return s;} finally{s+="FOUR";}</code></td><td><strong>ONETWO</strong></td><td>return value is captured before finally; String is immutable</td></tr>
+          <tr><td><code>s="ZERO"</code>… <code>try{s+="ONE";return s;} finally{s+="THREE";return s;}</code></td><td><strong>ZEROONETHREE</strong></td><td>finally's return wins</td></tr>
+          <tr><td><code>i=1; try{i=i+1; return i;} finally{i=i+3; return i;}</code></td><td><strong>5</strong></td><td>finally returns the updated i</td></tr>
+          <tr><td><code>catch(Exception){ i=i+1; return i;} finally{ i=i+2; print(i);}</code> (i=1, div by 0)</td><td><strong>4</strong> then <strong>2</strong></td><td>finally prints 4; the already-captured return value 2 is returned</td></tr>
+          <tr><td>try prints "Starting up", throws; catch prints "Problem" and calls <code>System.exit(0)</code></td><td><strong>Starting up Problem</strong></td><td>exit means finally never runs</td></tr>
+          <tr><td><code>print("Hello"+" "+1/0)</code> inside try, catch prints "World"</td><td><strong>World</strong></td><td>1/0 fails while building the string, so nothing "Hello" is printed</td></tr>
+          <tr><td>nested try: inner <code>catch(NPE)</code> misses a thrown NumberFormatException; outer <code>catch(Exception)</code></td><td><strong>2</strong></td><td>propagates to the matching outer catch</td></tr>
+          <tr><td><code>catch(Exception e)</code> then <code>catch(NullPointerException e)</code></td><td><strong>Compile error</strong></td><td>subclass already caught</td></tr>
+          <tr><td><code>catch (Exception | NumberFormatException | NullPointerException e)</code></td><td><strong>Compile error</strong></td><td>multi-catch types can't be related by inheritance</td></tr>
+          <tr><td>a statement between <code>try{}</code> and <code>catch</code>/<code>finally</code>; or try with no catch/finally</td><td><strong>Compile error</strong></td><td>they must follow try directly</td></tr>
+          <tr><td><code>int sum</code> declared inside try, printed after the catch</td><td><strong>Compile error</strong></td><td>try-block variable is out of scope</td></tr>
+          <tr><td>finally has <code>return;</code> and a statement follows the try-catch-finally</td><td><strong>Compile error</strong></td><td>unreachable statement</td></tr>
+          <tr><td><code>class Geeks throws X</code> / <code>main throws Geeks</code> (not Throwable)</td><td><strong>Compile error</strong></td><td>throws is for methods, and only Throwable types are allowed</td></tr>
+          <tr><td><code>m3()</code> catches what <code>m1()→m2()</code> throws (ArithmeticException)</td><td><strong>ArithmeticException</strong> then <strong>Handled by Geeks</strong></td><td>exception propagates m1 → m2 → m3, which catches it</td></tr>
+        </tbody></table>
+      </div>
+      <div class="tip-box"><strong>💡 Quick MCQ answers:</strong> not an exception keyword → <strong>thrown</strong> · parent of Error &amp; Exception → <strong>Throwable</strong> (java.lang, a class) · raise explicitly → <strong>throw</strong> · always executes → <strong>finally</strong> · arises at <strong>run time</strong> · cannot be ignored at compile time → <strong>checked</strong> · propagated automatically → <strong>unchecked</strong> (NullPointerException) · must be handled/declared manually → <strong>checked</strong> · <code>int z = 1/0;</code> compiles fine, throws ArithmeticException.</div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== U6: MULTITHREADING ===== -->
+    <div class="topic-section" id="u6-thr">
+      <div class="section-header">
+        <div class="section-num">Threads</div>
+        <div class="section-title-wrap">
+          <h2>Multithreading</h2>
+          <p class="lecture-tag">Process vs Thread · Life Cycle · Thread / Runnable · join · synchronized · wait / notify</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>🧵 Process vs Thread</h3>
+          <table class="styled-table" style="margin:0;font-size:12px">
+            <tbody><tr><th>Process</th><th>Thread</th></tr>
+            <tr><td>Independent program, own address space</td><td>Smallest unit inside a process</td></tr>
+            <tr><td>Heavyweight; costly to switch</td><td>Lightweight; cheap to switch</td></tr>
+            <tr><td>Communicates via IPC</td><td>Shares heap &amp; code; own stack + PC</td></tr>
+            <tr><td>Isolated</td><td>Shared data needs synchronization</td></tr>
+          </tbody></table>
+        </div>
+        <div class="theory-block">
+          <h3>🔄 Life Cycle (Thread.State)</h3>
+          <ul>
+            <li><strong>NEW</strong> → created, not started</li>
+            <li><strong>RUNNABLE</strong> → after <code>start()</code>, ready/running</li>
+            <li><strong>BLOCKED</strong> → waiting for a monitor lock</li>
+            <li><strong>WAITING</strong> → <code>wait()</code>, <code>join()</code></li>
+            <li><strong>TIMED_WAITING</strong> → <code>sleep(ms)</code>, timed wait/join</li>
+            <li><strong>TERMINATED</strong> → run() finished</li>
+          </ul>
+          <p style="margin-top:6px">"EXECUTING" is <strong>not</strong> a legitimate state.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">Creating Threads — Thread vs Runnable, start() vs run()</span></div>
+        <pre><span class="kw">class</span> <span class="cls">A</span> <span class="kw">extends</span> Thread {                       <span class="cm">// way 1: extend Thread</span>
+    <span class="kw">public void</span> <span class="fn">run</span>() { System.out.println(<span class="str">"A: "</span> + getName()); }
+}
+<span class="kw">class</span> <span class="cls">B</span> <span class="kw">implements</span> Runnable {                   <span class="cm">// way 2: implement Runnable (preferred)</span>
+    <span class="kw">public void</span> <span class="fn">run</span>() { System.out.println(<span class="str">"B: "</span> + Thread.currentThread().getName()); }
+}
+<span class="kw">public class</span> <span class="cls">Demo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) <span class="kw">throws</span> InterruptedException {
+        Thread t1 = <span class="kw">new</span> A();
+        Thread t2 = <span class="kw">new</span> Thread(<span class="kw">new</span> B(), <span class="str">"Worker-2"</span>);                 <span class="cm">// Thread(Runnable r, String name)</span>
+        Thread t3 = <span class="kw">new</span> Thread(() -&gt; System.out.println(<span class="str">"lambda"</span>));  <span class="cm">// Runnable is functional</span>
+        t1.start(); t2.start(); t3.start();   <span class="cm">// new call stack each; order not guaranteed</span>
+        t1.join();  t2.join();  t3.join();    <span class="cm">// main waits until all are dead</span>
+        System.out.println(<span class="str">"All done"</span>);
+
+        <span class="cm">// new B().run() / t1.run() called directly = ordinary method call on the "main" thread</span>
+    }
+}</pre>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>⚖️ Thread vs Runnable</h3>
+          <table class="styled-table" style="margin:0;font-size:12px">
+            <tbody><tr><th></th><th>extends Thread</th><th>implements Runnable</th></tr>
+            <tr><td>Superclass slot</td><td>Used up</td><td>Still free</td></tr>
+            <tr><td>Task vs thread</td><td>Tied together</td><td>Separated</td></tr>
+            <tr><td>Lambda / pools</td><td>No</td><td>Yes</td></tr>
+          </tbody></table>
+        </div>
+        <div class="theory-block">
+          <h3>🛠 Handy Methods</h3>
+          <ul>
+            <li><code>sleep(ms)</code> — pause, keeps locks, throws InterruptedException</li>
+            <li><code>join()</code> — caller waits for that thread to die</li>
+            <li><code>setPriority(1..10)</code> — default 5; only a <em>hint</em></li>
+            <li><code>setDaemon(true)</code> — before start(); JVM exits when only daemons remain</li>
+            <li><code>interrupt()</code>, <code>isAlive()</code>, <code>getState()</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="scenario-box">
+        <h4>🎬 Scenario — Race Condition → synchronized</h4>
+        <p><code>count++</code> is three steps: read, add, write. When two threads interleave those steps, both read 0 and both write 1, so one update is lost and two increments yield 1. Making the method <code>synchronized</code> lets only one thread hold the object's monitor at a time, so each increment completes before the next begins and the result is always correct.</p>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">synchronized + wait()/notifyAll() (Producer–Consumer buffer)</span></div>
+        <pre><span class="kw">class</span> <span class="cls">Buffer</span> {
+    <span class="kw">private int</span> item; <span class="kw">private boolean</span> full = <span class="kw">false</span>;
+
+    <span class="kw">public synchronized void</span> <span class="fn">put</span>(<span class="type">int</span> v) <span class="kw">throws</span> InterruptedException {
+        <span class="kw">while</span> (full) wait();          <span class="cm">// releases the lock and sleeps; re-check in a WHILE loop</span>
+        item = v; full = <span class="kw">true</span>;
+        System.out.println(<span class="str">"Produced: "</span> + v);
+        notifyAll();                   <span class="cm">// wake the consumer</span>
+    }
+    <span class="kw">public synchronized int</span> <span class="fn">take</span>() <span class="kw">throws</span> InterruptedException {
+        <span class="kw">while</span> (!full) wait();
+        full = <span class="kw">false</span>;
+        System.out.println(<span class="str">"Consumed: "</span> + item);
+        notifyAll();
+        <span class="kw">return</span> item;
+    }
+}
+<span class="cm">// Other lock forms:  synchronized(obj){…} → lock = obj
+//                    static synchronized → lock = ClassName.class
+//                    synchronized void m() → lock = this</span></pre>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>🔔 wait() vs sleep()</h3>
+          <table class="styled-table" style="margin:0;font-size:12px">
+            <tbody><tr><th></th><th>wait()</th><th>sleep()</th></tr>
+            <tr><td>Defined in</td><td>Object</td><td>Thread (static)</td></tr>
+            <tr><td>Releases lock</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Needs synchronized</td><td>Yes, else IllegalMonitorStateException</td><td>No</td></tr>
+            <tr><td>Woken by</td><td>notify/notifyAll/timeout/interrupt</td><td>Timeout/interrupt</td></tr>
+          </tbody></table>
+        </div>
+        <div class="theory-block">
+          <h3>🛑 Stopping Threads Safely</h3>
+          <ul>
+            <li><code>stop()</code>, <code>suspend()</code>, <code>resume()</code> are <strong>deprecated</strong> (inconsistent state / deadlock risk)</li>
+            <li>Use a <code>volatile boolean</code> flag checked in the loop</li>
+            <li>Or <code>interrupt()</code>, which also wakes sleep/wait/join</li>
+            <li>Pause/resume: flag + <code>wait()</code> / <code>notifyAll()</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="warn-box"><strong>⚠️ Deadlock:</strong> two threads each hold one lock and wait for the other's. Prevent it by always acquiring multiple locks in the same global order and keeping synchronized sections short.</div>
+      <div class="theory-block">
+        <h3>🧪 Predict the Output / MCQs</h3>
+        <table class="styled-table" style="margin:0;font-size:12.5px">
+          <tbody><tr><th>Question</th><th>Answer</th></tr>
+          <tr><td><code>myThread.run()</code> called directly, then prints current thread name</td><td>Both lines print thread name <strong>main</strong> (no new thread is created)</td></tr>
+          <tr><td><code>thread.run(); thread.run(); thread.start();</code> on <code>new Thread(new MyThread())</code> printing the name</td><td><strong>main, main, Thread-0</strong></td></tr>
+          <tr><td><code>Runnable r = new MyThread();</code> (MyThread extends Thread) → <code>new Thread(r).start()</code></td><td>Compiles; prints <strong>Running</strong> (Thread implements Runnable)</td></tr>
+          <tr><td>Main calls <code>Thread.currentThread().join()</code></td><td>Main waits for itself → <strong>hangs forever</strong>; "Master" never prints</td></tr>
+          <tr><td>Defines wait/notify/notifyAll · method required by Runnable</td><td><strong>Object</strong> · <strong>public void run()</strong></td></tr>
+          <tr><td>Suspends a thread for a period · purpose of join()</td><td><strong>sleep()</strong> · wait for a thread to finish</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <hr class="topic-divider">
+
+    <!-- ===== U7: I/O & FILE HANDLING ===== -->
+    <div class="topic-section" id="u7-io">
+      <div class="section-header">
+        <div class="section-num">L32–35</div>
+        <div class="section-title-wrap">
+          <h2>Java I/O &amp; File Handling</h2>
+          <p class="lecture-tag">Scanner · BufferedReader · printf · FileWriter / FileReader · Byte Streams · try-with-resources</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>⌨️ Scanner vs BufferedReader</h3>
+          <table class="styled-table" style="margin:0;font-size:12px">
+            <tbody><tr><th></th><th>Scanner</th><th>BufferedReader</th></tr>
+            <tr><td>Package</td><td>java.util</td><td>java.io</td></tr>
+            <tr><td>Ease</td><td>Easier</td><td>Slightly harder</td></tr>
+            <tr><td>Reads int/double directly</td><td>Yes (nextInt…)</td><td>No — readLine() returns String; use Integer.parseInt()</td></tr>
+            <tr><td>Needs throws IOException</td><td>No</td><td>Yes</td></tr>
+          </tbody></table>
+          <p style="margin-top:6px">Chain: <code>System.in</code> → <code>InputStreamReader</code> → <code>BufferedReader</code>. <code>next()</code> reads one word, <code>nextLine()</code> the whole line.</p>
+        </div>
+        <div class="theory-block">
+          <h3>🖨 Console Output</h3>
+          <ul>
+            <li><code>print()</code> — no newline · <code>println()</code> — newline</li>
+            <li><code>printf()</code> — formatted: <code>%d</code> int, <code>%f</code> float, <code>%s</code> String, <code>%c</code> char, <code>%b</code> boolean, <code>%n</code> newline, <code>%.2f</code> 2 decimals</li>
+          </ul>
+        </div>
+      </div>
+      <div class="warn-box"><strong>⚠️ Scanner newline trap:</strong> <code>nextInt()</code> leaves the newline in the buffer, so a following <code>nextLine()</code> consumes it immediately and the name looks skipped. Fix: call <code>sc.nextLine()</code> once after <code>nextInt()</code>.</div>
+      <div class="scenario-box">
+        <h4>🎬 Scenario — Why Files Are Needed</h4>
+        <p>Variables live in RAM, so when the program ends the data is lost. Writing the data to a file stores it on disk, so the next run can read it back. Text goes through <strong>Reader/Writer</strong> classes (characters); images, PDFs and other binary data go through <strong>InputStream/OutputStream</strong> classes (bytes), because treating binary as text would corrupt it.</p>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Java</span><span class="code-title">FileWriter / FileReader + Buffered Byte Copy (try-with-resources)</span></div>
+        <pre><span class="kw">import</span> java.io.*;
+<span class="kw">public class</span> <span class="cls">FileDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) <span class="kw">throws</span> IOException {
+        <span class="cm">// ---- Character streams (text) ----</span>
+        FileWriter fw = <span class="kw">new</span> FileWriter(<span class="str">"student.txt"</span>);          <span class="cm">// overwrite; pass true to APPEND</span>
+        fw.write(<span class="str">"Name: Rahul\n"</span>); fw.write(<span class="str">"Roll No: 101\n"</span>);
+        fw.close();
+
+        FileReader fr = <span class="kw">new</span> FileReader(<span class="str">"student.txt"</span>);
+        <span class="type">int</span> ch;
+        <span class="kw">while</span> ((ch = fr.read()) != -<span class="num">1</span>) System.out.print((<span class="type">char</span>) ch);   <span class="cm">// int ch: holds 0-65535 AND -1 (EOF)</span>
+        fr.close();
+
+        <span class="cm">// ---- Byte streams (any file, incl. images/PDF) ----</span>
+        <span class="kw">try</span> (FileInputStream in = <span class="kw">new</span> FileInputStream(<span class="str">"source.jpg"</span>);
+             FileOutputStream out = <span class="kw">new</span> FileOutputStream(<span class="str">"copy.jpg"</span>)) {   <span class="cm">// auto-closed</span>
+            <span class="type">byte</span>[] buffer = <span class="kw">new</span> <span class="type">byte</span>[<span class="num">1024</span>];
+            <span class="type">int</span> bytesRead;
+            <span class="kw">while</span> ((bytesRead = in.read(buffer)) != -<span class="num">1</span>)
+                out.write(buffer, <span class="num">0</span>, bytesRead);   <span class="cm">// write ONLY what was read, not the whole buffer</span>
+        }
+        <span class="kw">new</span> FileOutputStream(<span class="str">"a.txt"</span>).write(<span class="str">"Hello Java"</span>.getBytes());  <span class="cm">// String → byte[] first</span>
+    }
+}</pre>
+      </div>
+      <div class="two-col">
+        <div class="theory-block">
+          <h3>🔤 Character vs Byte Streams</h3>
+          <table class="styled-table" style="margin:0;font-size:12px">
+            <tbody><tr><th>Character</th><th>Byte</th></tr>
+            <tr><td>FileReader / FileWriter</td><td>FileInputStream / FileOutputStream</td></tr>
+            <tr><td>Reader / Writer hierarchy</td><td>InputStream / OutputStream hierarchy</td></tr>
+            <tr><td>Text files</td><td>Binary (jpg, pdf, mp3, zip) &amp; text</td></tr>
+          </tbody></table>
+          <p style="margin-top:6px"><code>read()</code> returns <strong>int</strong> (0–255 data, -1 = EOF). <code>fos.write(65)</code> writes one byte = 'A', not "65".</p>
+        </div>
+        <div class="theory-block">
+          <h3>📂 Other Useful Classes</h3>
+          <ul>
+            <li><strong>File</strong> — a path only: <code>exists()</code>, <code>createNewFile()</code>, <code>delete()</code>, <code>length()</code>, <code>isFile()</code>, <code>isDirectory()</code>, <code>mkdir()</code></li>
+            <li><strong>BufferedReader</strong> — <code>readLine()</code> returns null at EOF</li>
+            <li><strong>PrintWriter</strong> — <code>println()</code>, <code>printf()</code> to a file</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box"><strong>💡 Common errors:</strong> testing <code>read() != 0</code> instead of <code>-1</code> · storing <code>read()</code> in a <code>byte</code> · forgetting <code>close()</code> (or try-with-resources) · writing a String without <code>getBytes()</code> · writing the whole buffer instead of <code>write(buffer, 0, bytesRead)</code> · opening a FileWriter/FileOutputStream without <code>true</code> and losing old content.</div>
+    </div>
+
+  </div><!-- end content-area -->
+</div><!-- end main -->
+
+<script>
+// PROGRESS BAR
+window.addEventListener('scroll', () => {
+  const total = document.body.scrollHeight - window.innerHeight;
+  const pct = (window.scrollY / total) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// NAV ACTIVE STATE
+const sections = document.querySelectorAll('.topic-section');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navLinks.forEach(l => {
+        l.classList.remove('active');
+        if (l.getAttribute('onclick') && l.getAttribute('onclick').includes(id)) {
+          l.classList.add('active');
+        }
+      });
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-80px 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+
+// GOTO
+function goto(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (window.innerWidth < 900) closeSidebar();
+}
+
+// SIDEBAR
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('overlay');
+  if (sb.classList.contains('open')) { closeSidebar(); } 
+  else { sb.classList.add('open'); ov.classList.add('show'); }
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+</script>
+
+
+</body></html>
